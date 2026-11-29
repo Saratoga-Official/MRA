@@ -1679,10 +1679,6 @@
             "检查远征",
             "开始导航"
         ],
-        "on_error": [
-            "战斗大破回港",
-            "任务出错"
-        ],
         "focus": {
             "Node.Recognition.Succeeded": {
                 "content": "<span style=\"color: red;\">强制回港</span>",

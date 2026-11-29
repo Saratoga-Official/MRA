@@ -108,7 +108,11 @@
         ]
     },
     "开始导航": {
-        "post_wait_freezes": 0
+        "post_wait_freezes": 0,
+        "on_error": [
+            "战斗大破回港",
+            "任务出错"
+        ]
     },
     "找关卡": {
         "post_wait_freezes": 0
