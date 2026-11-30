@@ -860,6 +860,12 @@
                         "战斗船舱满": {
                             "recognition": "OCR",
                             "expected": "解装",
+                            "roi": [
+                                398,
+                                362,
+                                487,
+                                85
+                            ],
                             "post_delay": 5000,
                             "next": [
                                 "[JumpBack]重新连接",
@@ -877,6 +883,12 @@
                         "战斗船舱满": {
                             "recognition": "OCR",
                             "expected": "强化",
+                            "roi": [
+                                398,
+                                362,
+                                487,
+                                85
+                            ],
                             "post_delay": 5000,
                             "next": [
                                 "[JumpBack]重新连接",

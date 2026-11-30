@@ -3736,6 +3736,12 @@
     "决战解装": {
         "recognition": "OCR",
         "expected": "解装",
+        "roi": [
+            398,
+            362,
+            487,
+            85
+        ],
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
