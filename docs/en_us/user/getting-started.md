@@ -7,7 +7,7 @@ MRA automates tasks in Warship Girls R. On desktop, MRA connects to a running An
 ## 1. Check your platform
 
 - **Windows:** MRA supports Windows 10 and 11. For older versions, see the [upstream system FAQ (Chinese)](https://maa.plus/docs/zh-cn/manual/faq.html#%E7%B3%BB%E7%BB%9F%E9%97%AE%E9%A2%98).
-- **macOS:** Both Intel and Apple Silicon builds are available. The [upstream macOS guide (Chinese)](https://maa.plus/docs/zh-cn/manual/device/macos.html) covers emulator options; not all of its instructions apply to MRA. [PlayCover is not supported](https://github.com/MaaXYZ/MaaFramework/issues/405).
+- **macOS:** Both Intel and Apple Silicon builds are available. The [upstream macOS guide (Chinese)](https://maa.plus/docs/zh-cn/manual/device/macos.html) covers emulator options; not all of its instructions apply to MRA. MRA currently ships only an ADB controller, so connect to an Android emulator or device on macOS over ADB.
 - **Linux:** Choose the build that matches your CPU architecture.
 - **Android:** You can install the MRA APK and run it on a phone or tablet, or connect a phone to desktop MRA over ADB. See [Android](#android) below. The ADB route requires debugging access and a computer.
 
