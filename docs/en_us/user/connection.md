@@ -85,7 +85,7 @@ Use the address from the first column for the intended instance.
 
 If you need to control several emulator instances at once, use separate copies of the MRA folder. They can share one `adb.exe`, but each must use the connection address of its own emulator instance.
 
-## MFAWPF and MFAAvalonia settings
+## MFAAvalonia / MXU settings
 
 ### Extra ADB parameters
 

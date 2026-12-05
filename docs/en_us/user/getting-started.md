@@ -9,7 +9,7 @@ MRA automates tasks in Warship Girls R. On desktop, MRA connects to a running An
 - **Windows:** MRA supports Windows 10 and 11. For older versions, see the [upstream system FAQ (Chinese)](https://maa.plus/docs/zh-cn/manual/faq.html#%E7%B3%BB%E7%BB%9F%E9%97%AE%E9%A2%98).
 - **macOS:** Both Intel and Apple Silicon builds are available. The [upstream macOS guide (Chinese)](https://maa.plus/docs/zh-cn/manual/device/macos.html) covers emulator options; not all of its instructions apply to MRA. [PlayCover is not supported](https://github.com/MaaXYZ/MaaFramework/issues/405).
 - **Linux:** Choose the build that matches your CPU architecture.
-- **Android:** You can install the MRA APK or connect a phone to desktop MRA over ADB. See the [upstream Android guide (Chinese)](https://maa.plus/docs/zh-cn/manual/device/android.html) for a desktop-to-phone connection. This option requires ADB debugging and a computer.
+- **Android:** You can install the MRA APK and run it on a phone or tablet, or connect a phone to desktop MRA over ADB. See [Android](#android) below. The ADB route requires debugging access and a computer.
 
 ## 2. Install the runtimes
 
@@ -51,6 +51,8 @@ Download the `linux-x86_64` or `linux-aarch64` package, extract it, and run the 
 ### Android
 
 Download the APK from [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases). Resources are bundled into the APK, so install a new APK to update them. Building or signing your own APK is covered in the [developer Android guide](https://github.com/Saratoga-Official/MRA/blob/main/docs/en_us/developer/android.md).
+
+To control a physical Android device from desktop MRA over ADB, see the [MaaFramework instructions](https://github.com/MaaXYZ/MaaFramework/issues/475).
 
 ## 4. Extract the complete archive
 

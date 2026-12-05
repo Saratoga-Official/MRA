@@ -16,7 +16,7 @@ MirrorChyan is a third-party distribution service for open-source applications. 
 
 ## Download a full package
 
-Open the [MRA download page on MirrorChyan](https://mirrorchyan.com/zh/projects?rid=MaaJR) and select your desktop package.
+Open the [MRA download page on MirrorChyan](https://mirrorchyan.com/zh/projects?rid=MaaJR) and select your desktop package. For Android, get the APK from [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases).
 
 ## Get help
 

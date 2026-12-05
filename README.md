@@ -23,6 +23,8 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 
 <div align="center">
 
+[简体中文](./README.md) · [English](./README_en.md)
+
 本项目由 **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)** **[MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)** 和 **[MXU](https://github.com/MistEO/MXU)** 强力驱动！
 
 安卓端由 **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)** 强力驱动！
@@ -74,7 +76,6 @@ QQ群457094182
 - [常见问题](./docs/zh_cn/用户文档/常见问题.md)
 - [Mirror酱使用说明](./docs/zh_cn/用户文档/Mirror酱.md)
 - [开发文档](https://github.com/Saratoga-Official/MRA/blob/main/docs/zh_cn/开发文档/开发入门.md)
-- English: [User guide](./docs/en_us/user/getting-started.md) · [Developer guide](https://github.com/Saratoga-Official/MRA/blob/main/docs/en_us/developer/README.md)
 - 更多文档请前往 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 主仓库查看
 
 ---

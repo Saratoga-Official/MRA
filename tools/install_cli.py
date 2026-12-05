@@ -72,6 +72,7 @@ def install_resource():
 
 def install_chores():
     shutil.copy2(working_dir / "README.md", install_path)
+    shutil.copy2(working_dir / "README_en.md", install_path)
     shutil.copy2(working_dir / "LICENSE", install_path)
     copy_user_docs(install_path / "docs")
 

@@ -27,9 +27,13 @@ Mirror酱是一个第三方应用分发平台，让开源应用的更新更简�
 
 MRA使用的GUI [MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)拥有通过 Mirror酱 更新 UI 以及资源的功能，在更新设置界面处设置Mirror酱资源下载源和token便可。
 
+Android 版资源随 APK 打包，不支持单独更新资源，需要安装新 APK 来更新。
+
 ## 使用Mirror酱下载全量包
 
 [下载链接](https://mirrorchyan.com/zh/projects?rid=MaaJR)
+
+桌面端压缩包可从该页面下载；Android 端请从 [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases) 获取 APK。
 
 ## 使用Mirror酱遇到问题
 
