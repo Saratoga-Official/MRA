@@ -1,7 +1,7 @@
 """把 Android 出包需要、但不在 assets/ 里的文件铺进 assets/。
 
 MaaFwApp 配方（Android/profile.yaml）的 include 只能匹配 assets 目录里的文件，
-而 agent/、LICENSE、logo.ico 在仓库根，所以出包前要先铺一次。产物已加进 .gitignore。
+而 agent/、用户文档、LICENSE、logo.ico 不在 assets/，所以出包前要先铺一次。产物已加进 .gitignore。
 
 用法：
     python tools/stage_android.py                 # 本地出包
@@ -14,6 +14,8 @@ import shutil
 from pathlib import Path
 
 from PIL import Image
+
+from configure import copy_user_docs
 
 root = Path(__file__).resolve().parents[1]
 assets_dir = root / "assets"
@@ -40,16 +42,7 @@ def stage_icon():
 
 
 def stage_docs():
-    # 与桌面端 install/docs 对齐：只留 docs/zh_cn 的内容，扁平铺到 assets/docs/
-    dst = assets_dir / "docs"
-    # 优先取仓库根的 docs/zh_cn；没有就退回 assets 里已有的 docs/zh_cn（原地提层）
-    src = root / "docs" / "zh_cn"
-    if not src.is_dir():
-        src = assets_dir / "docs" / "zh_cn"
-    if not src.is_dir():
-        return
-    shutil.rmtree(dst, ignore_errors=True)
-    shutil.copytree(src, dst)
+    copy_user_docs(assets_dir / "docs")
 
 
 def stamp_version(version: str):

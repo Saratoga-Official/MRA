@@ -27,7 +27,7 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 
 安卓端由 **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)** 强力驱动！
 
-本项目项目已接入 **[Mirror酱](https://github.com/Saratoga-Official/MRA/blob/main/docs/zh_cn/Mirror酱.md)** 资源更新方式
+本项目项目已接入 **[Mirror酱](./docs/zh_cn/用户文档/Mirror酱.md)** 资源更新方式
 
 </div>
 
@@ -67,14 +67,14 @@ QQ群457094182
 
 ## 使用说明
 
-- [新手上路](./docs/zh_cn/新手上路.md)(**使用前必看**)
-- [功能介绍](./docs/zh_cn/功能介绍.md)
-- [MaaPiCli使用说明](./docs/zh_cn/MaaPiCli.md)
-- [连接设置](./docs/zh_cn/连接设置.md)
-- [安卓打包](./docs/zh_cn/安卓打包.md)
-- [常见问题](./docs/zh_cn/常见问题.md)
-- [Mirror酱使用说明](./docs/zh_cn/Mirror酱.md)
-- [开发文档](./docs/zh_cn/开发文档.md)
+- [新手上路](./docs/zh_cn/用户文档/新手上路.md)(**使用前必看**)
+- [功能介绍](./docs/zh_cn/用户文档/功能介绍.md)
+- [MaaPiCli使用说明](./docs/zh_cn/用户文档/MaaPiCli.md)
+- [连接设置](./docs/zh_cn/用户文档/连接设置.md)
+- [常见问题](./docs/zh_cn/用户文档/常见问题.md)
+- [Mirror酱使用说明](./docs/zh_cn/用户文档/Mirror酱.md)
+- [开发文档](https://github.com/Saratoga-Official/MRA/blob/main/docs/zh_cn/开发文档/开发入门.md)
+- English: [User guide](./docs/en_us/user/getting-started.md) · [Developer guide](https://github.com/Saratoga-Official/MRA/blob/main/docs/en_us/developer/README.md)
 - 更多文档请前往 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 主仓库查看
 
 ---

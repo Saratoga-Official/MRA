@@ -4,7 +4,7 @@
             "name": "刷活动",
             "entry": "进入活动",
             "default_check": false,
-            "description": "./docs/刷活动.md",
+            "description": "./docs/zh_cn/用户文档/刷活动.md",
             "option": [
                 "活动选择模式"
             ],
@@ -115,7 +115,7 @@
         },
         "使用自定义导航": {
             "type": "switch",
-            "description": "./docs/自定义导航.md",
+            "description": "./docs/zh_cn/用户文档/自定义导航.md",
             "cases": [
                 {
                     "name": "No",

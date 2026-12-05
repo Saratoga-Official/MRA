@@ -4,7 +4,7 @@
             "name": "自动决战",
             "entry": "开始自动决战",
             "default_check": false,
-            "description": "./docs/刷决战.md",
+            "description": "./docs/zh_cn/用户文档/刷决战.md",
             "option": [
                 "决战选择关卡",
                 "第一关指定开局潜艇",

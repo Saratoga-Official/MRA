@@ -4,7 +4,7 @@
             "name": "自动造船",
             "entry": "开始自动建造",
             "default_check": false,
-            "description": "./docs/造船.md",
+            "description": "./docs/zh_cn/用户文档/造船.md",
             "option": [
                 "燃料",
                 "弹药",

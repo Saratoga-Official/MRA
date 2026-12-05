@@ -8,7 +8,7 @@ import os
 script_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(script_dir)
 
-from configure import configure_ocr_model
+from configure import configure_ocr_model, copy_user_docs
 
 # 修正：指向仓库根目录（即 tools 的父目录）
 working_dir = Path(__file__).parent.parent.resolve()
@@ -73,6 +73,7 @@ def install_resource():
 def install_chores():
     shutil.copy2(working_dir / "README.md", install_path)
     shutil.copy2(working_dir / "LICENSE", install_path)
+    copy_user_docs(install_path / "docs")
 
 
 def install_agent():

@@ -22,6 +22,14 @@ def configure_ocr_model():
         print("Found existing OCR directory, skipping default OCR model import.")
 
 
+def copy_user_docs(destination: Path):
+    docs_dir = assets_dir.parent / "docs"
+    if destination.exists():
+        shutil.rmtree(destination)
+    for relative in (Path("zh_cn") / "用户文档", Path("en_us") / "user"):
+        shutil.copytree(docs_dir / relative, destination / relative)
+
+
 if __name__ == "__main__":
     configure_ocr_model()
 
