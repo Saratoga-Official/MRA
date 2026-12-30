@@ -11,6 +11,7 @@ Most of MRA's logic is declared in the Pipeline. The Python Agent handles state 
 | [main.py](../../../agent/main.py) | Initializes the Toolkit, reads the socket argument, and starts and stops `AgentServer`. |
 | [my_reco.py](../../../agent/my_reco.py) | Registers six `CustomRecognition` implementations that interpret the screen. |
 | [my_action.py](../../../agent/my_action.py) | Registers six `CustomAction` implementations that make decisions or update state. |
+| [helpers.py](../../../agent/helpers.py) | Shared helpers: `取识别detail`, `解析参数` (parses `custom_*_param`), and `识别文字` (runs a recognition node with an ROI override). |
 | [enhance_state.py](../../../agent/enhance_state.py) | Stores depleted attributes, the selected ship, counters, and cached recognition results in the Agent process. |
 | [logger.py](../../../agent/logger.py) | Uses Loguru to write `debug/custom/*.log` and falls back to standard `logging` if Loguru is unavailable. |
 
@@ -36,7 +37,7 @@ Desktop client (MaaPiCli / MFAAvalonia / MXU)
 
 ## 3. Custom recognition (`my_reco.py`)
 
-Each class implements `analyze(context, argv)` and returns an `AnalyzeResult` with `box` and `detail`. `argv.image` contains the current frame and can be passed to `context.run_recognition`. `argv.custom_recognition_param` carries the JSON parameter text from the node. The action layer uses `取识别detail()` to parse recognition details into a dictionary.
+Each class implements `analyze(context, argv)` and returns an `AnalyzeResult` with `box` and `detail`. `argv.image` contains the current frame and can be passed to `context.run_recognition`. `argv.custom_recognition_param` carries the JSON parameter text from the node. The action layer uses `helpers.取识别detail()` to parse recognition details into a dictionary.
 
 | Registered name | Purpose | Parameters | `detail` and side effects |
 | --- | --- | --- | --- |
@@ -102,7 +103,7 @@ Read the four material values via 读素材数值并判断
   └─ Otherwise → override_next → ["返回选船界面2"]
 ```
 
-`取识别detail()` accepts either a dictionary or a JSON string wrapped in additional JSON strings. It decodes up to three layers to accommodate different MaaFramework result formats.
+`helpers.取识别detail()` accepts either a dictionary or a JSON string wrapped in additional JSON strings. It decodes up to three layers to accommodate different MaaFramework result formats. `helpers.解析参数()` parses `custom_action_param` / `custom_recognition_param`, and `helpers.识别文字()` wraps running a recognition node with an ROI override and returning its text.
 
 ### 4.2 `judge_enhance_result` decisions
 
@@ -120,7 +121,7 @@ If an attribute could be enhanced but is still not `MAX` after Enhancement, trea
 }
 ```
 
-- `reco_node` is required and names a node using `dynamic_ocr`.
+- Parameters are read from `argv.custom_action_param` (a JSON string parsed by `helpers.解析参数`). `reco_node` is required and names a node using `dynamic_ocr`.
 - `mode: "each"` keeps a total for each key; `"sum"` combines the keys into one total.
 - `reset: true` clears previous totals before adding new values. `only_keys` filters by exact key names.
 

@@ -4,6 +4,7 @@ MRA 的绝大部分逻辑由声明式 Pipeline 描述，但有两类事情 Pipel
 
 - 入口：[agent/main.py](../../../agent/main.py)
 - 注册表：[agent/my_reco.py](../../../agent/my_reco.py)、[agent/my_action.py](../../../agent/my_action.py)
+- 公共 helper：[agent/helpers.py](../../../agent/helpers.py)
 - 状态：[agent/enhance_state.py](../../../agent/enhance_state.py)
 - 日志：[agent/logger.py](../../../agent/logger.py)
 
@@ -16,6 +17,7 @@ MRA 的绝大部分逻辑由声明式 Pipeline 描述，但有两类事情 Pipel
 | `main.py` | Agent 进程入口：初始化 Toolkit、校验 socket 参数、启动/关闭 AgentServer |
 | `my_reco.py` | 6 个自定义识别（CustomRecognition），负责"看懂画面" |
 | `my_action.py` | 6 个自定义动作（CustomAction），负责"根据画面做决定" |
+| `helpers.py` | 公共 helper：`取识别detail`、`解析参数`（解析 custom_*_param）、`识别文字`（按 ROI 覆写调用识别节点） |
 | `enhance_state.py` | 进程内全局记忆：已耗尽属性、当前船名、累加器、识别缓存 |
 | `logger.py` | 日志封装：优先 loguru，写出 `debug/custom/*.log`；缺失时回退标准库 logging |
 
@@ -55,7 +57,7 @@ AgentServer.shut_down()
 
 - `argv.image`：当前帧图像，可直接传给 `context.run_recognition`。
 - `argv.custom_recognition_param`：资源节点里 `custom_recognition_param` 的 JSON 字符串。
-- 返回的 `detail` 会被动作层通过 `取识别detail()` 解析成 dict。
+- 返回的 `detail` 会被动作层通过 `helpers.取识别detail()` 解析成 dict。
 
 | 注册名 | 作用 | 输入 | 输出 detail | 副作用 |
 | --- | --- | --- | --- | --- |
@@ -133,7 +135,7 @@ AgentServer.shut_down()
   └─ 否则                     → override_next → ["返回选船界面2"]
 ```
 
-`取识别detail()` 兼容 `detail` 为 dict 或被多层 JSON 字符串包裹的情况（最多解析 3 层），这是为了兼容不同版本 MaaFramework 的回传形态。
+`helpers.取识别detail()` 兼容 `detail` 为 dict 或被多层 JSON 字符串包裹的情况（最多解析 3 层），这是为了兼容不同版本 MaaFramework 的回传形态；`helpers.解析参数()` 统一解析 `custom_action_param` / `custom_recognition_param`；`helpers.识别文字()` 封装“带 ROI 覆写调用识别节点并取文字”。
 
 ### 4.2 judge_enhance_result 的判定
 
@@ -151,7 +153,7 @@ AgentServer.shut_down()
 }
 ```
 
-- `reco_node` 必填，指向一个使用 `dynamic_ocr` 的识别节点。
+- 参数统一从 `argv.custom_action_param` 读取（JSON 字符串，`helpers.解析参数` 解析）；`reco_node` 必填，指向一个使用 `dynamic_ocr` 的识别节点。
 - `mode: "each"` 按 key 分别累加；`"sum"` 把所有 key 求和成一个"总和"。
 - `reset: true` 先清空累加器；`only_keys` 精确过滤。
 

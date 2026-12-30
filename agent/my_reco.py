@@ -3,12 +3,20 @@ from maa.agent.agent_server import AgentServer
 from maa.custom_recognition import CustomRecognition
 from maa.context import Context
 import enhance_state as st
+from helpers import 识别文字, 解析参数
 from logger import logger
-import json
 import re
 def 记录识别(名称: str, detail) -> None:
     """把自定义识别结果打进文件日志（debug 级，不刷 UI），方便排查。"""
     logger.debug(f"[识别] {名称}: {detail}")
+def 解析数值(文字: str, digit_mode: str, default_value=0):
+    """按 digit_mode 解析数值，返回 (数值或 None, 是否有效)。"""
+    if digit_mode == "strict":
+        return (int(文字), True) if re.fullmatch(r"[0-9]+", 文字) else (None, False)
+    数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
+    if digit_mode == "loose":
+        return (int(数字匹配.group(0)) if 数字匹配 else default_value), True
+    return (int(数字匹配.group(0)) if 数字匹配 else None), True
 船位表 = [
     {
         "点击框": [59, 347, 124, 27],
@@ -69,15 +77,10 @@ def 读一艘船详情(context: Context, image, 格子表: dict):
     可强化 = []
     详情 = {}
     for 属性名, roi in 格子表.items():
-        reco = context.run_recognition(
-            "读强化格子",
-            image,
-            pipeline_override={"读强化格子": {"roi": roi}},
-        )
-        if reco is None or not reco.hit:
+        文字 = 识别文字(context, image, "读强化格子", {"roi": roi})
+        if 文字 is None:
             详情[属性名] = "<未命中>"
             continue
-        文字 = str(reco.best_result.text)
         详情[属性名] = 文字
         有加号 = "+" in 文字
         有数字 = any(c.isdigit() for c in 文字)
@@ -86,14 +89,8 @@ def 读一艘船详情(context: Context, image, 格子表: dict):
     return 可强化, 详情
 def 读船名(context: Context, image, 点击框: list) -> str:
     """复用"读强化格子"OCR 节点，读点击框位置的船名。"""
-    名字reco = context.run_recognition(
-        "读强化格子",
-        image,
-        pipeline_override={"读强化格子": {"roi": 点击框}},
-    )
-    if 名字reco is not None and 名字reco.hit:
-        return str(名字reco.best_result.text)
-    return "未知舰船"
+    文字 = 识别文字(context, image, "读强化格子", {"roi": 点击框})
+    return 文字 if 文字 is not None else "未知舰船"
 # ========== 识别1：在选船界面挑一艘该强化的船 ==========
 @AgentServer.custom_recognition("select_ship_to_enhance")
 class SelectShipToEnhance(CustomRecognition):
@@ -128,16 +125,12 @@ class ReadMaterialValues(CustomRecognition):
         }
         数值 = {}
         for 属性名, roi in 数值框.items():
-            reco = context.run_recognition(
-                "读素材数值",
-                argv.image,
-                pipeline_override={"读素材数值": {"roi": roi}},
-            )
-            if reco is None or not reco.hit:
+            文字 = 识别文字(context, argv.image, "读素材数值", {"roi": roi})
+            if 文字 is None:
                 数值[属性名] = 0
                 continue
             try:
-                数值[属性名] = int(str(reco.best_result.text).strip())
+                数值[属性名] = int(文字.strip())
             except ValueError:
                 数值[属性名] = 0
         记录识别("read_material_values", 数值)
@@ -157,14 +150,10 @@ class ReadEnhanceResult(CustomRecognition):
         }
         结果 = {}
         for 属性名, roi in 行框.items():
-            reco = context.run_recognition(
-                "读强化结果",
-                argv.image,
-                pipeline_override={"读强化结果": {"roi": roi}},
-            )
-            if reco is None or not reco.hit:
+            文字 = 识别文字(context, argv.image, "读强化结果", {"roi": roi})
+            if 文字 is None:
                 结果[属性名] = "不可强化"
-            elif "MAX" in str(reco.best_result.text).upper():
+            elif "MAX" in 文字.upper():
                 结果[属性名] = "MAX"
             else:
                 结果[属性名] = "可强化"
@@ -198,12 +187,8 @@ class SelectShipToUpgrade(CustomRecognition):
 class ReadSkillLevel(CustomRecognition):
     def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
         roi = [1047, 345, 105, 141]
-        reco = context.run_recognition(
-            "读强化格子",
-            argv.image,
-            pipeline_override={"读强化格子": {"roi": roi}},
-        )
-        等级 = str(reco.best_result.text).strip() if reco and reco.hit else "未识别"
+        文字 = 识别文字(context, argv.image, "读强化格子", {"roi": roi})
+        等级 = 文字.strip() if 文字 is not None else "未识别"
         记录识别("read_skill_level", {"技能等级": 等级})
         return CustomRecognition.AnalyzeResult(
             box=[0, 0, 1, 1],
@@ -247,7 +232,7 @@ class DynamicOCR(CustomRecognition):
     """
 
     def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        param_dict = json.loads(argv.custom_recognition_param) if argv.custom_recognition_param else {}
+        param_dict = 解析参数(argv.custom_recognition_param)
         default_base = param_dict.get("base_node", "读强化格子")
         items = param_dict.get("items", [])
         line_formats = param_dict.get("line_formats", [])
@@ -291,56 +276,22 @@ class DynamicOCR(CustomRecognition):
             if from_cache:
                 缓存值 = st.取识别缓存(cache_key)
                 if 缓存值:
-                    文字 = 缓存值
-                    文本结果[key] = 文字
-                    if digit_mode == "strict":
-                        if re.fullmatch(r"[0-9]+", 文字):
-                            数值结果[key] = int(文字)
-                            有效[key] = True
-                        else:
-                            有效[key] = False
-                    elif digit_mode == "loose":
-                        数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                        数值结果[key] = int(数字匹配.group(0)) if 数字匹配 else default_value
-                        有效[key] = True
-                    else:
-                        有效[key] = True
-                        数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                        if 数字匹配:
-                            数值结果[key] = int(数字匹配.group(0))
+                    文本结果[key] = 缓存值
+                    数值, 是否有效 = 解析数值(缓存值, digit_mode, default_value)
+                    有效[key] = 是否有效
+                    if 数值 is not None:
+                        数值结果[key] = 数值
                     continue
 
-            reco = context.run_recognition(
-                base_node,
-                argv.image,
-                pipeline_override={base_node: override},
-            )
+            文字 = 识别文字(context, argv.image, base_node, override)
 
-            if reco is not None and reco.hit:
-                文字 = str(reco.best_result.text).strip()
+            if 文字 is not None:
+                文字 = 文字.strip()
                 文本结果[key] = 文字
-
-                if digit_mode == "strict":
-                    if re.fullmatch(r"[0-9]+", 文字):
-                        数值结果[key] = int(文字)
-                        有效[key] = True
-                    else:
-                        有效[key] = False
-
-                elif digit_mode == "loose":
-                    数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                    if 数字匹配:
-                        数值结果[key] = int(数字匹配.group(0))
-                    else:
-                        数值结果[key] = default_value
-                    有效[key] = True
-
-                else:  # none
-                    有效[key] = True
-                    数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                    if 数字匹配:
-                        数值结果[key] = int(数字匹配.group(0))
-
+                数值, 是否有效 = 解析数值(文字, digit_mode, default_value)
+                有效[key] = 是否有效
+                if 数值 is not None:
+                    数值结果[key] = 数值
             else:
                 文本结果[key] = "<未命中>"
                 有效[key] = False

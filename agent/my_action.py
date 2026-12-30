@@ -1,23 +1,10 @@
 # -*- coding: utf-8 -*-
-import json
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.context import Context
 import enhance_state as st
+from helpers import 取识别detail, 解析参数
 from logger import logger
-def 取识别detail(reco) -> dict:
-    """把自定义识别的 best_result.detail 统一解析成 dict，兼容多层 JSON 字符串。"""
-    if not reco or not reco.hit or reco.best_result is None:
-        return {}
-    d = reco.best_result.detail
-    for _ in range(3):
-        if isinstance(d, dict):
-            return d
-        if isinstance(d, str) and d:
-            d = json.loads(d)
-        else:
-            break
-    return d if isinstance(d, dict) else {}
 # ========== 动作0：任务开始时重置记忆 ==========
 @AgentServer.custom_action("reset_enhance_state")
 class ResetEnhanceState(CustomAction):
@@ -87,25 +74,11 @@ class ReportUpgradeDone(CustomAction):
 @AgentServer.custom_action("clear_node_hit")
 class ClearNodeHit(CustomAction):
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        # 1. 读取 custom_action_param（JSON 字符串）
-        param_str = argv.custom_action_param
-        
-        # 2. 解析为字典；若为空则视为空字典
-        if param_str:
-            try:
-                param = json.loads(param_str)
-            except json.JSONDecodeError:
-                return True
-        else:
-            param = {}
-        
+        param = 解析参数(argv.custom_action_param)
         target_node = param.get("target_node")
         if not target_node:
             return True
-        
-        # 3. 重置 hit 计数
-        success = context.clear_hit_count(target_node)
-        
+        context.clear_hit_count(target_node)
         return True
 # ========== 动作5：累加 dynamic_ocr 识别到的数值并输出到 UI ==========
 @AgentServer.custom_action("accumulate_value")
@@ -124,7 +97,7 @@ class AccumulateValue(CustomAction):
     """
 
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        param = argv.param or {}
+        param = 解析参数(argv.custom_action_param)
         reco_node = param.get("reco_node")
         mode = param.get("mode", "each")
         reset = param.get("reset", False)
