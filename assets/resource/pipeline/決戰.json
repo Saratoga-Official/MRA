@@ -12,56 +12,80 @@
         ]
     },
     "自动决战": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击决战"
         ]
     },
     "退出决战": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "action": "Click",
-        "green_mask": true
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "点击决战": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战.png",
-        "action": "Click",
-        "order_by": "Score",
-        "threshold": 0.9,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战.png",
+                "order_by": "Score",
+                "threshold": 0.9
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战沉默战士"
         ]
     },
     "决战沉默战士": {
-        "recognition": "OCR",
-        "expected": [
-            "舰队决战",
-            "沉默战士"
-        ],
-        "roi": [
-            96,
-            303,
-            165,
-            70
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "舰队决战",
+                    "沉默战士"
+                ],
+                "roi": [
+                    96,
+                    303,
+                    165,
+                    70
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "识别决战关卡"
@@ -79,14 +103,18 @@
         ]
     },
     "识别决战点": {
-        "recognition": "OCR",
-        "expected": "进攻方向",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "进攻方向",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "重置关卡",
@@ -96,133 +124,193 @@
         ]
     },
     "决战沉默战士E6": {
-        "recognition": "OCR",
-        "expected": "进攻方向",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            981,
-            655,
-            120,
-            39
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "进攻方向",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    981,
+                    655,
+                    120,
+                    39
+                ]
+            }
+        }
     },
     "决战沉默战士E5下": {
-        "recognition": "OCR",
-        "expected": "猎火鸡",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            1135,
-            655,
-            120,
-            40
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "猎火鸡",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    655,
+                    120,
+                    40
+                ]
+            }
+        }
     },
     "决战沉默战士E5上": {
-        "recognition": "OCR",
-        "expected": "猎火鸡",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            981,
-            655,
-            120,
-            39
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "猎火鸡",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    981,
+                    655,
+                    120,
+                    39
+                ]
+            }
+        }
     },
     "决战沉默战士E4": {
-        "recognition": "OCR",
-        "expected": "反攻",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            1135,
-            655,
-            120,
-            40
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "反攻",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    655,
+                    120,
+                    40
+                ]
+            }
+        }
     },
     "决战沉默战士E3": {
-        "recognition": "OCR",
-        "expected": "熔炉",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            1135,
-            655,
-            120,
-            40
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "熔炉",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    655,
+                    120,
+                    40
+                ]
+            }
+        }
     },
     "决战沉默战士E2": {
-        "recognition": "OCR",
-        "expected": "激战海空",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            1135,
-            655,
-            120,
-            40
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "激战海空",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    655,
+                    120,
+                    40
+                ]
+            }
+        }
     },
     "决战沉默战士E1": {
-        "recognition": "OCR",
-        "expected": "群岛反击",
-        "roi": [
-            963,
-            568,
-            310,
-            77
-        ],
-        "action": "Click",
-        "target": [
-            1135,
-            655,
-            120,
-            40
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "群岛反击",
+                "roi": [
+                    963,
+                    568,
+                    310,
+                    77
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    655,
+                    120,
+                    40
+                ]
+            }
+        }
     },
     "重置关卡": {
-        "recognition": "OCR",
-        "expected": "重置关卡",
-        "roi": [
-            541,
-            625,
-            277,
-            86
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "重置关卡",
+                "roi": [
+                    541,
+                    625,
+                    277,
+                    86
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "识别决战次数",
@@ -234,17 +322,25 @@
         ]
     },
     "识别决战次数": {
-        "recognition": "OCR",
-        "expected": "^0/12$",
-        "roi": [
-            370,
-            652,
-            73,
-            36
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^0/12$",
+                "roi": [
+                    370,
+                    652,
+                    73,
+                    36
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Click",
-        "target": "重置关卡",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "重置关卡"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "重置关卡确认",
@@ -252,24 +348,36 @@
         ]
     },
     "重置关卡确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "roi": [
-            442,
-            378,
-            88,
-            59
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    442,
+                    378,
+                    88,
+                    59
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战沉默战士E6-1"
         ]
     },
     "决战次数已耗尽": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动退出2.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动退出2.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "任务结束"
@@ -279,14 +387,18 @@
         }
     },
     "决战沉默战士E6-1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-1.png",
-        "roi": [
-            625,
-            55,
-            278,
-            247
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-1.png",
+                "roi": [
+                    625,
+                    55,
+                    278,
+                    247
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查副官"
@@ -296,13 +408,17 @@
         }
     },
     "检查副官": {
-        "action": "Click",
-        "target": [
-            93,
-            329,
-            98,
-            140
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    93,
+                    329,
+                    98,
+                    140
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "紫貂",
@@ -313,15 +429,21 @@
         }
     },
     "副官翻页": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官翻页.png",
-        "action": "Click",
-        "roi": [
-            1163,
-            353,
-            69,
-            53
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官翻页.png",
+                "roi": [
+                    1163,
+                    353,
+                    69,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "紫貂",
@@ -332,14 +454,18 @@
         }
     },
     "紫貂": {
-        "recognition": "OCR",
-        "expected": "紫貂",
-        "roi": [
-            650,
-            194,
-            159,
-            64
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "紫貂",
+                "roi": [
+                    650,
+                    194,
+                    159,
+                    64
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "副官替换",
@@ -347,15 +473,21 @@
         ]
     },
     "副官替换": {
-        "recognition": "OCR",
-        "expected": "替换",
-        "action": "Click",
-        "roi": [
-            735,
-            539,
-            231,
-            74
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "替换",
+                "roi": [
+                    735,
+                    539,
+                    231,
+                    74
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-1"
@@ -365,29 +497,39 @@
         }
     },
     "副官关闭": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官关闭.png",
-        "roi": [
-            1076,
-            86,
-            70,
-            65
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官关闭.png",
+                "roi": [
+                    1076,
+                    86,
+                    70,
+                    65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-1"
         ]
     },
     "决战沉默战士E6-23": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-2.png",
-        "roi": [
-            637,
-            353,
-            100,
-            85
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-2.png",
+                "roi": [
+                    637,
+                    353,
+                    100,
+                    85
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查副官1"
@@ -397,13 +539,17 @@
         }
     },
     "检查副官1": {
-        "action": "Click",
-        "target": [
-            93,
-            329,
-            98,
-            140
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    93,
+                    329,
+                    98,
+                    140
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "紫貂1",
@@ -414,15 +560,21 @@
         }
     },
     "副官翻页1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官翻页.png",
-        "action": "Click",
-        "roi": [
-            1163,
-            353,
-            69,
-            53
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官翻页.png",
+                "roi": [
+                    1163,
+                    353,
+                    69,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "紫貂1",
@@ -433,14 +585,18 @@
         }
     },
     "紫貂1": {
-        "recognition": "OCR",
-        "expected": "紫貂",
-        "roi": [
-            650,
-            194,
-            159,
-            64
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "紫貂",
+                "roi": [
+                    650,
+                    194,
+                    159,
+                    64
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "副官替换1",
@@ -448,15 +604,21 @@
         ]
     },
     "副官替换1": {
-        "recognition": "OCR",
-        "expected": "替换",
-        "action": "Click",
-        "roi": [
-            735,
-            539,
-            231,
-            74
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "替换",
+                "roi": [
+                    735,
+                    539,
+                    231,
+                    74
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战沉默战士E6-22"
@@ -466,30 +628,42 @@
         }
     },
     "副官关闭1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官关闭.png",
-        "roi": [
-            1076,
-            86,
-            70,
-            65
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官关闭.png",
+                "roi": [
+                    1076,
+                    86,
+                    70,
+                    65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战沉默战士E6-22"
         ]
     },
     "进入沉默战士决战E6-1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-1.png",
-        "roi": [
-            625,
-            55,
-            278,
-            247
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-1.png",
+                "roi": [
+                    625,
+                    55,
+                    278,
+                    247
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "上次选船",
@@ -506,17 +680,27 @@
         }
     },
     "战备舰队获取": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "开局招募扫描"
         ]
     },
     "决战检查编队": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战切换策略",
@@ -524,19 +708,31 @@
         ]
     },
     "决战退出编队": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战决策1"
         ]
     },
     "上次选船": {
-        "recognition": "TemplateMatch",
-        "template": "决战/上次选船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/上次选船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "上次选船确认"
@@ -546,9 +742,15 @@
         }
     },
     "上次选船确认": {
-        "recognition": "TemplateMatch",
-        "template": "决战/上次选船确定.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/上次选船确定.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择前进点A1",
@@ -559,15 +761,21 @@
         }
     },
     "选择前进点A1": {
-        "recognition": "OCR",
-        "expected": "A1",
-        "roi": [
-            292,
-            213,
-            336,
-            241
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "A1",
+                "roi": [
+                    292,
+                    213,
+                    336,
+                    241
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "前进点确认A1"
@@ -577,9 +785,15 @@
         }
     },
     "前进点确认A1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/前进点确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/前进点确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "开局招募扫描"
@@ -589,53 +803,79 @@
         }
     },
     "检查开局舰船1": {
-        "recognition": "OCR",
-        "expected": [
-            "U-47",
-            "U-1405",
-            "U-81",
-            "U-96",
-            "U-2540",
-            "U-1206",
-            "U-505"
-        ],
-        "replace": [
-            "鲍鱼",
-            "鲃鱼"
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "U-47",
+                    "U-1405",
+                    "U-81",
+                    "U-96",
+                    "U-2540",
+                    "U-1206",
+                    "U-505"
+                ],
+                "replace": [
+                    "鲍鱼",
+                    "鲃鱼"
+                ]
+            }
+        }
     },
     "检查开局舰船2": {
-        "recognition": "OCR",
-        "expected": [
-            "M-296"
-        ],
-        "replace": [
-            "鲍鱼",
-            "鲃鱼"
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "M-296"
+                ],
+                "replace": [
+                    "鲍鱼",
+                    "鲃鱼"
+                ]
+            }
+        }
     },
     "放弃撤退": {
-        "recognition": "TemplateMatch",
-        "template": "决战/放弃撤退.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/放弃撤退.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "确认退出"
         ]
     },
     "确认退出": {
-        "recognition": "TemplateMatch",
-        "template": "决战/确认退出.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/确认退出.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-1"
         ]
     },
     "哈巴库克技能": {
-        "recognition": "TemplateMatch",
-        "template": "决战/哈巴库克技能.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/哈巴库克技能.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "哈巴库克技能识别舰船",
@@ -643,62 +883,78 @@
         ]
     },
     "哈巴库克技能放弃": {
-        "action": "Click",
-        "target": [
-            907,
-            490,
-            109,
-            24
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    907,
+                    490,
+                    109,
+                    24
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "放弃撤退"
         ]
     },
     "哈巴库克技能识别舰船": {
-        "recognition": "OCR",
-        "roi": [
-            594,
-            488,
-            89,
-            30
-        ],
-        "expected": [
-            "U-47",
-            "U-1405",
-            "U-81",
-            "射水鱼",
-            "大青花鱼",
-            "鲃鱼",
-            "U-96",
-            "U-2540",
-            "U-1206",
-            "U-505",
-            "M-296",
-            "伊-25",
-            "鱼",
-            "伊",
-            "U"
-        ],
-        "replace": [
-            "鲍鱼",
-            "鲃鱼"
-        ],
-        "action": "Click",
-        "target": [
-            907,
-            490,
-            109,
-            24
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    594,
+                    488,
+                    89,
+                    30
+                ],
+                "expected": [
+                    "U-47",
+                    "U-1405",
+                    "U-81",
+                    "射水鱼",
+                    "大青花鱼",
+                    "鲃鱼",
+                    "U-96",
+                    "U-2540",
+                    "U-1206",
+                    "U-505",
+                    "M-296",
+                    "伊-25",
+                    "鱼",
+                    "伊",
+                    "U"
+                ],
+                "replace": [
+                    "鲍鱼",
+                    "鲃鱼"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    907,
+                    490,
+                    109,
+                    24
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战决策1"
         ]
     },
     "决战决策1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
         "timeout": 120000,
         "next": [
             "[JumpBack]重新连接",
@@ -731,31 +987,41 @@
         }
     },
     "决战请选择前进点": {
-        "recognition": "OCR",
-        "expected": "请选择前进点",
-        "roi": [
-            569,
-            493,
-            139,
-            39
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "请选择前进点",
+                "roi": [
+                    569,
+                    493,
+                    139,
+                    39
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战前进点选择X1"
         ]
     },
     "决战前进点选择X1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/前进点1.png",
-        "roi": [
-            155,
-            247,
-            981,
-            173
-        ],
-        "order_by": "Score",
-        "threshold": 0.95,
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/前进点1.png",
+                "roi": [
+                    155,
+                    247,
+                    981,
+                    173
+                ],
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战确认前进点"
@@ -765,24 +1031,34 @@
         }
     },
     "决战确认前进点": {
-        "recognition": "TemplateMatch",
-        "template": "决战/前进点确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/前进点确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "确认选择前进点"
         }
     },
     "决战检测紫貂技能": {
-        "recognition": "TemplateMatch",
-        "template": "决战/紫貂技能.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "order_by": "Score",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战检测等级大于2",
@@ -791,14 +1067,18 @@
         ]
     },
     "决战检测等级大于2": {
-        "recognition": "OCR",
-        "expected": "Lv\\.[2-9]",
-        "roi": [
-            24,
-            587,
-            101,
-            32
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "Lv\\.[2-9]",
+                "roi": [
+                    24,
+                    587,
+                    101,
+                    32
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战使用紫貂技能"
@@ -808,15 +1088,21 @@
         }
     },
     "决战使用紫貂技能": {
-        "recognition": "TemplateMatch",
-        "template": "决战/紫貂技能.png",
-        "action": "Click",
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "使用紫貂技能后购买经验"
@@ -826,15 +1112,21 @@
         }
     },
     "使用紫貂技能后购买经验": {
-        "recognition": "OCR",
-        "expected": "购买5经验值",
-        "action": "Click",
-        "roi": [
-            106,
-            652,
-            108,
-            39
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "购买5经验值",
+                "roi": [
+                    106,
+                    652,
+                    108,
+                    39
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "使用紫貂技能后购买经验1"
@@ -844,32 +1136,42 @@
         }
     },
     "使用紫貂技能后购买经验1": {
-        "recognition": "OCR",
-        "expected": "购买5经验值",
-        "action": "Click",
-        "roi": [
-            106,
-            652,
-            108,
-            39
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "购买5经验值",
+                "roi": [
+                    106,
+                    652,
+                    108,
+                    39
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "购买经验值"
         }
     },
     "决战检测经验将满": {
-        "recognition": "OCR",
-        "expected": [
-            "[5-9]/10",
-            "(1[0-4])/15",
-            "(1[5-9])/20"
-        ],
-        "roi": [
-            24,
-            587,
-            101,
-            32
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[5-9]/10",
+                    "(1[0-4])/15",
+                    "(1[5-9])/20"
+                ],
+                "roi": [
+                    24,
+                    587,
+                    101,
+                    32
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战检测拥有点数",
@@ -877,16 +1179,20 @@
         ]
     },
     "决战检测拥有点数": {
-        "recognition": "OCR",
-        "expected": [
-            "([5-9]|[1-9][0-9]+)"
-        ],
-        "roi": [
-            93,
-            619,
-            63,
-            28
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "([5-9]|[1-9][0-9]+)"
+                ],
+                "roi": [
+                    93,
+                    619,
+                    63,
+                    28
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战购买经验值"
@@ -896,23 +1202,35 @@
         }
     },
     "决战购买经验值": {
-        "recognition": "OCR",
-        "expected": "购买5经验值",
-        "action": "Click",
-        "roi": [
-            106,
-            652,
-            108,
-            39
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "购买5经验值",
+                "roi": [
+                    106,
+                    652,
+                    108,
+                    39
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "购买经验值"
         }
     },
     "决战进入编队": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "结束战前决策，进入编队"
         },
@@ -923,19 +1241,27 @@
         ]
     },
     "决战进入编队等待": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
         "post_wait_freezes": 0
     },
     "决战进入编队界面": {
-        "recognition": "OCR",
-        "expected": "开始出征",
-        "roi": [
-            985,
-            629,
-            259,
-            82
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "开始出征",
+                "roi": [
+                    985,
+                    629,
+                    259,
+                    82
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "[Anchor]决战_编队1",
@@ -945,16 +1271,24 @@
         ]
     },
     "决战自动补给": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/对号.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/对号.png"
+            }
+        },
         "inverse": true,
-        "action": "Click",
-        "target": [
-            56,
-            661,
-            21,
-            22
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    56,
+                    661,
+                    21,
+                    22
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "[Anchor]决战_补给1",
@@ -966,14 +1300,24 @@
         }
     },
     "决战添加舰船等待": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/添加舰船.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
         "post_wait_freezes": 0
     },
     "决战添加舰船": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/添加舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]决战添加舰船等待",
@@ -986,24 +1330,30 @@
         }
     },
     "决战优先添加": {
-        "recognition": "OCR",
-        "roi": [
-            62,
-            351,
-            955,
-            23
-        ],
-        "expected": [
-            "U-47",
-            "U-1405",
-            "U-81",
-            "U-96",
-            "U-2540",
-            "U-1206",
-            "U-505",
-            "U"
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    62,
+                    351,
+                    955,
+                    23
+                ],
+                "expected": [
+                    "U-47",
+                    "U-1405",
+                    "U-81",
+                    "U-96",
+                    "U-2540",
+                    "U-1206",
+                    "U-505",
+                    "U"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战添加舰船",
@@ -1013,36 +1363,44 @@
         ]
     },
     "决战次级添加": {
-        "recognition": "OCR",
-        "roi": [
-            48,
-            94,
-            146,
-            289
-        ],
-        "expected": [
-            "潜艇",
-            "导潜",
-            "351",
-            "大青花鱼",
-            "射水鱼",
-            "鹦鹉螺",
-            "芬奇",
-            "鹰",
-            "潜",
-            "IIIA",
-            "lllA",
-            "伊-201",
-            "K-21",
-            "M-296"
-        ],
-        "action": "Click",
-        "target_offset": [
-            5,
-            0,
-            -10,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    94,
+                    146,
+                    289
+                ],
+                "expected": [
+                    "潜艇",
+                    "导潜",
+                    "351",
+                    "大青花鱼",
+                    "射水鱼",
+                    "鹦鹉螺",
+                    "芬奇",
+                    "鹰",
+                    "潜",
+                    "IIIA",
+                    "lllA",
+                    "伊-201",
+                    "K-21",
+                    "M-296"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    0,
+                    -10,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战添加舰船",
@@ -1052,10 +1410,16 @@
         ]
     },
     "决战退出添加": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战退出添加保险",
@@ -1077,36 +1441,46 @@
         ]
     },
     "决战大破检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战快速修理"
         ],
-        "connected": true,
         "focus": {
             "Node.Recognition.Succeeded": "检测到大破舰船"
         }
     },
     "决战快速修理": {
-        "recognition": "OCR",
-        "expected": "快速修理",
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速修理"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "[Anchor]决战_修理1",
@@ -1115,25 +1489,31 @@
         ]
     },
     "决战修理舰船": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
-        "connected": true,
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战修理舰船",
@@ -1141,9 +1521,15 @@
         ]
     },
     "决战开始出征": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始出征.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 120000,
         "post_wait_freezes": 0,
         "next": [
@@ -1158,27 +1544,39 @@
         }
     },
     "决战开始战斗": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始战斗.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始战斗.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "focus": {
             "Node.Recognition.Succeeded": "点击开始战斗"
         }
     },
     "决战阵型": {
-        "recognition": "OCR",
-        "expected": [
-            "梯形阵"
-        ],
-        "roi": [
-            702,
-            99,
-            560,
-            612
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "梯形阵"
+                ],
+                "roi": [
+                    702,
+                    99,
+                    560,
+                    612
+                ]
+            }
+        },
         "post_wait_freezes": 0,
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "timeout": 120000,
         "next": [
             "[JumpBack]重新连接",
@@ -1220,17 +1618,21 @@
         }
     },
     "决战追击检查SS1": {
-        "recognition": "OCR",
-        "expected": [
-            "S",
-            "s"
-        ],
-        "roi": [
-            993,
-            141,
-            31,
-            32
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "S",
+                    "s"
+                ],
+                "roi": [
+                    993,
+                    141,
+                    31,
+                    32
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1246,17 +1648,21 @@
         }
     },
     "决战追击检查SS2": {
-        "recognition": "OCR",
-        "expected": [
-            "S",
-            "s"
-        ],
-        "roi": [
-            940,
-            321,
-            28,
-            27
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "S",
+                    "s"
+                ],
+                "roi": [
+                    940,
+                    321,
+                    28,
+                    27
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1272,17 +1678,21 @@
         }
     },
     "决战追击检查SS3": {
-        "recognition": "OCR",
-        "expected": [
-            "S",
-            "s"
-        ],
-        "roi": [
-            959,
-            467,
-            32,
-            28
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "S",
+                    "s"
+                ],
+                "roi": [
+                    959,
+                    467,
+                    32,
+                    28
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1298,17 +1708,21 @@
         }
     },
     "决战追击检查SS4": {
-        "recognition": "OCR",
-        "expected": [
-            "S",
-            "s"
-        ],
-        "roi": [
-            1112,
-            419,
-            28,
-            25
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "S",
+                    "s"
+                ],
+                "roi": [
+                    1112,
+                    419,
+                    28,
+                    25
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1324,17 +1738,21 @@
         }
     },
     "决战追击检查SS5": {
-        "recognition": "OCR",
-        "expected": [
-            "S",
-            "s"
-        ],
-        "roi": [
-            1080,
-            256,
-            39,
-            31
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "S",
+                    "s"
+                ],
+                "roi": [
+                    1080,
+                    256,
+                    39,
+                    31
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1350,19 +1768,23 @@
         }
     },
     "决战追击检查其他船1": {
-        "recognition": "OCR",
-        "expected": [
-            "[A-R]",
-            "[T-Z]",
-            "[a-r]",
-            "[t-z]"
-        ],
-        "roi": [
-            993,
-            141,
-            31,
-            32
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[A-R]",
+                    "[T-Z]",
+                    "[a-r]",
+                    "[t-z]"
+                ],
+                "roi": [
+                    993,
+                    141,
+                    31,
+                    32
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1373,19 +1795,23 @@
         }
     },
     "决战追击检查其他船2": {
-        "recognition": "OCR",
-        "expected": [
-            "[A-R]",
-            "[T-Z]",
-            "[a-r]",
-            "[t-z]"
-        ],
-        "roi": [
-            940,
-            321,
-            28,
-            27
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[A-R]",
+                    "[T-Z]",
+                    "[a-r]",
+                    "[t-z]"
+                ],
+                "roi": [
+                    940,
+                    321,
+                    28,
+                    27
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1396,19 +1822,23 @@
         }
     },
     "决战追击检查其他船3": {
-        "recognition": "OCR",
-        "expected": [
-            "[A-R]",
-            "[T-Z]",
-            "[a-r]",
-            "[t-z]"
-        ],
-        "roi": [
-            959,
-            467,
-            32,
-            28
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[A-R]",
+                    "[T-Z]",
+                    "[a-r]",
+                    "[t-z]"
+                ],
+                "roi": [
+                    959,
+                    467,
+                    32,
+                    28
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1419,19 +1849,23 @@
         }
     },
     "决战追击检查其他船4": {
-        "recognition": "OCR",
-        "expected": [
-            "[A-R]",
-            "[T-Z]",
-            "[a-r]",
-            "[t-z]"
-        ],
-        "roi": [
-            1112,
-            419,
-            28,
-            25
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[A-R]",
+                    "[T-Z]",
+                    "[a-r]",
+                    "[t-z]"
+                ],
+                "roi": [
+                    1112,
+                    419,
+                    28,
+                    25
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1442,19 +1876,23 @@
         }
     },
     "决战追击检查其他船5": {
-        "recognition": "OCR",
-        "expected": [
-            "[A-R]",
-            "[T-Z]",
-            "[a-r]",
-            "[t-z]"
-        ],
-        "roi": [
-            1080,
-            256,
-            39,
-            31
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "[A-R]",
+                    "[T-Z]",
+                    "[a-r]",
+                    "[t-z]"
+                ],
+                "roi": [
+                    1080,
+                    256,
+                    39,
+                    31
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -1511,15 +1949,21 @@
         }
     },
     "决战点击继续": {
-        "recognition": "OCR",
-        "expected": "点击继续",
-        "roi": [
-            957,
-            577,
-            322,
-            142
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "点击继续",
+                "roi": [
+                    957,
+                    577,
+                    322,
+                    142
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战再点继续"
@@ -1549,15 +1993,19 @@
         ]
     },
     "决战切换策略": {
-        "recognition": "OCR",
-        "expected": "添加舰船",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "添加舰船",
+                "roi": [
+                    651,
+                    161,
+                    150,
+                    361
+                ]
+            }
+        },
         "inverse": true,
-        "roi": [
-            651,
-            161,
-            150,
-            361
-        ],
         "next": [
             "[JumpBack]重新连接",
             "决战进入编队界面"
@@ -1583,8 +2031,12 @@
         }
     },
     "决战决策2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
         "timeout": 120000,
         "next": [
             "[JumpBack]重新连接",
@@ -1619,14 +2071,18 @@
         }
     },
     "决战检测等级小于9": {
-        "recognition": "OCR",
-        "expected": "Lv\\.[2-8]",
-        "roi": [
-            24,
-            587,
-            101,
-            32
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "Lv\\.[2-8]",
+                "roi": [
+                    24,
+                    587,
+                    101,
+                    32
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战检测拥有点数",
@@ -1634,20 +2090,24 @@
         ]
     },
     "决战识别boss点": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/boss1.png",
-            "决战/boss2.png"
-        ],
-        "roi": [
-            922,
-            28,
-            318,
-            481
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "决战/boss1.png",
+                    "决战/boss2.png"
+                ],
+                "roi": [
+                    922,
+                    28,
+                    318,
+                    481
+                ],
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
         "timeout": 120000,
-        "order_by": "Score",
-        "threshold": 0.95,
         "next": [
             "[JumpBack]重新连接",
             "决战进入编队界面",
@@ -1675,9 +2135,15 @@
         }
     },
     "决战添加舰船BOSS": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/添加舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]决战添加舰船等待",
@@ -1690,24 +2156,30 @@
         }
     },
     "决战优先添加BOSS": {
-        "recognition": "OCR",
-        "roi": [
-            62,
-            351,
-            955,
-            23
-        ],
-        "expected": [
-            "U-47",
-            "U-1405",
-            "U-81",
-            "U-96",
-            "U-2540",
-            "U-1206",
-            "U-505",
-            "U"
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    62,
+                    351,
+                    955,
+                    23
+                ],
+                "expected": [
+                    "U-47",
+                    "U-1405",
+                    "U-81",
+                    "U-96",
+                    "U-2540",
+                    "U-1206",
+                    "U-505",
+                    "U"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战添加舰船BOSS",
@@ -1715,36 +2187,44 @@
         ]
     },
     "决战次级添加BOSS": {
-        "recognition": "OCR",
-        "roi": [
-            48,
-            94,
-            146,
-            289
-        ],
-        "expected": [
-            "潜艇",
-            "导潜",
-            "351",
-            "大青花鱼",
-            "射水鱼",
-            "鹦鹉螺",
-            "芬奇",
-            "鹰",
-            "潜",
-            "IIIA",
-            "lllA",
-            "伊-201",
-            "K-21",
-            "M-296"
-        ],
-        "action": "Click",
-        "target_offset": [
-            5,
-            0,
-            -10,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    94,
+                    146,
+                    289
+                ],
+                "expected": [
+                    "潜艇",
+                    "导潜",
+                    "351",
+                    "大青花鱼",
+                    "射水鱼",
+                    "鹦鹉螺",
+                    "芬奇",
+                    "鹰",
+                    "潜",
+                    "IIIA",
+                    "lllA",
+                    "伊-201",
+                    "K-21",
+                    "M-296"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    0,
+                    -10,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战添加舰船BOSS",
@@ -1752,10 +2232,16 @@
         ]
     },
     "决战退出添加BOSS": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战退出添加BOSS保险",
@@ -1776,15 +2262,19 @@
         ]
     },
     "决战检查舰船BOSS": {
-        "recognition": "OCR",
-        "expected": "添加舰船",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "添加舰船",
+                "roi": [
+                    651,
+                    161,
+                    150,
+                    361
+                ]
+            }
+        },
         "inverse": true,
-        "roi": [
-            651,
-            161,
-            150,
-            361
-        ],
         "next": [
             "[JumpBack]重新连接",
             "决战检查舰船BOSS2",
@@ -1808,28 +2298,36 @@
         }
     },
     "决战检查舰船BOSS2": {
-        "recognition": "OCR",
-        "expected": "U-1206",
-        "roi": [
-            60,
-            433,
-            886,
-            28
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "U-1206",
+                "roi": [
+                    60,
+                    433,
+                    886,
+                    28
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战进入BOSS2流程"
         ]
     },
     "决战异常报错": {
-        "recognition": "OCR",
-        "expected": "添加舰船",
-        "roi": [
-            651,
-            161,
-            150,
-            361
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "添加舰船",
+                "roi": [
+                    651,
+                    161,
+                    150,
+                    361
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战异常报错退出"
@@ -1846,25 +2344,37 @@
         }
     },
     "决战异常报错退出": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "放弃撤退"
         ]
     },
     "决战确认通关": {
-        "recognition": "OCR",
-        "expected": "确认通关",
-        "roi": [
-            155,
-            247,
-            981,
-            173
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认通关",
+                "roi": [
+                    155,
+                    247,
+                    981,
+                    173
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战点击确认通关"
@@ -1874,32 +2384,48 @@
         }
     },
     "决战点击确认通关": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "action": "Click",
-        "roi": [
-            579,
-            588,
-            117,
-            48
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    579,
+                    588,
+                    117,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战再次确认通关"
         ]
     },
     "决战再次确认通关": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战奖励舰船"
         ]
     },
     "决战奖励舰船": {
-        "action": "Click",
-        "target": "决战再次确认通关",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "决战再次确认通关"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "[Anchor]决战_奖励1",
@@ -1907,15 +2433,21 @@
         ]
     },
     "决战沉默战士E6-2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-2.png",
-        "roi": [
-            637,
-            353,
-            100,
-            85
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-2.png",
+                "roi": [
+                    637,
+                    353,
+                    100,
+                    85
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战E6-2凹开局",
@@ -1929,15 +2461,21 @@
         }
     },
     "决战沉默战士E6-22": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-2.png",
-        "roi": [
-            637,
-            353,
-            100,
-            85
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-2.png",
+                "roi": [
+                    637,
+                    353,
+                    100,
+                    85
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战E6-2凹开局2",
@@ -1952,15 +2490,21 @@
         }
     },
     "决战前进点A1": {
-        "recognition": "OCR",
-        "expected": "A1",
-        "roi": [
-            292,
-            213,
-            336,
-            241
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "A1",
+                "roi": [
+                    292,
+                    213,
+                    336,
+                    241
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战确认A1"
@@ -1970,32 +2514,50 @@
         }
     },
     "决战确认A1": {
-        "recognition": "TemplateMatch",
-        "template": "决战/前进点确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/前进点确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "确认前进点"
         }
     },
     "决战E6-2凹开局": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "凹开局扫描"
         ]
     },
     "决战E6-2凹开局2": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "随机招募扫描"
         ]
     },
     "决战决策3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
         "timeout": 120000,
         "next": [
             "[JumpBack]重新连接",
@@ -2031,16 +2593,20 @@
         }
     },
     "决战检测紫貂技能2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/紫貂技能.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "order_by": "Score",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战检测等级大于8",
@@ -2049,35 +2615,47 @@
         ]
     },
     "决战检测等级大于8": {
-        "recognition": "OCR",
-        "expected": "Lv\\.[1-7]",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "Lv\\.[1-7]",
+                "roi": [
+                    24,
+                    587,
+                    101,
+                    32
+                ]
+            }
+        },
         "inverse": true,
-        "roi": [
-            24,
-            587,
-            101,
-            32
-        ],
-        "action": "Click",
-        "target": "决战检测紫貂技能2",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "决战检测紫貂技能2"
+            }
+        },
         "focus": {
             "Node.Recognition.Succeeded": "使用紫貂技能"
         }
     },
     "决战检测等级": {
-        "recognition": "OCR",
-        "expected": [
-            "Lv\\.9",
-            "Lv\\.10",
-            "Max"
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "Lv\\.9",
+                    "Lv\\.10",
+                    "Max"
+                ],
+                "roi": [
+                    24,
+                    587,
+                    101,
+                    32
+                ]
+            }
+        },
         "inverse": true,
-        "roi": [
-            24,
-            587,
-            101,
-            32
-        ],
         "next": [
             "[JumpBack]重新连接",
             "决战检测拥有点数",
@@ -2085,9 +2663,15 @@
         ]
     },
     "决战添加舰船2": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/添加舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]决战添加舰船等待",
@@ -2098,37 +2682,45 @@
         }
     },
     "决战添加舰船3": {
-        "recognition": "OCR",
-        "roi": [
-            48,
-            94,
-            146,
-            289
-        ],
-        "expected": [
-            "潜艇",
-            "导潜",
-            "351",
-            "大青花鱼",
-            "射水鱼",
-            "鹦鹉螺",
-            "芬奇",
-            "鹰",
-            "潜",
-            "IIIA",
-            "lllA",
-            "伊-201",
-            "K-21",
-            "M-296",
-            "U"
-        ],
-        "action": "Click",
-        "target_offset": [
-            5,
-            0,
-            -10,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    94,
+                    146,
+                    289
+                ],
+                "expected": [
+                    "潜艇",
+                    "导潜",
+                    "351",
+                    "大青花鱼",
+                    "射水鱼",
+                    "鹦鹉螺",
+                    "芬奇",
+                    "鹰",
+                    "潜",
+                    "IIIA",
+                    "lllA",
+                    "伊-201",
+                    "K-21",
+                    "M-296",
+                    "U"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    0,
+                    -10,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战大破检测",
@@ -2136,20 +2728,24 @@
         ]
     },
     "决战识别boss点2": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/boss1.png",
-            "决战/boss2.png"
-        ],
-        "roi": [
-            922,
-            28,
-            318,
-            481
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "决战/boss1.png",
+                    "决战/boss2.png"
+                ],
+                "roi": [
+                    922,
+                    28,
+                    318,
+                    481
+                ],
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
         "timeout": 120000,
-        "order_by": "Score",
-        "threshold": 0.95,
         "next": [
             "[JumpBack]重新连接",
             "决战进入编队界面",
@@ -2177,43 +2773,57 @@
         }
     },
     "决战使用紫貂技能2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/紫貂技能.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "order_by": "Score",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": "使用紫貂技能"
         }
     },
     "决战沉默战士E6-3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-3.png",
-        "roi": [
-            1065,
-            324,
-            105,
-            79
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-3.png",
+                "roi": [
+                    1065,
+                    324,
+                    105,
+                    79
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "更换副官"
         ]
     },
     "更换副官": {
-        "action": "Click",
-        "target": [
-            93,
-            329,
-            98,
-            140
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    93,
+                    329,
+                    98,
+                    140
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "奇尔沙治",
@@ -2224,15 +2834,21 @@
         }
     },
     "副官翻页2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官翻页.png",
-        "action": "Click",
-        "roi": [
-            1163,
-            353,
-            69,
-            53
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官翻页.png",
+                "roi": [
+                    1163,
+                    353,
+                    69,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "奇尔沙治",
@@ -2243,14 +2859,18 @@
         }
     },
     "奇尔沙治": {
-        "recognition": "OCR",
-        "expected": "奇尔沙治",
-        "roi": [
-            650,
-            194,
-            159,
-            64
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "奇尔沙治",
+                "roi": [
+                    650,
+                    194,
+                    159,
+                    64
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "副官替换2",
@@ -2258,15 +2878,21 @@
         ]
     },
     "副官替换2": {
-        "recognition": "OCR",
-        "expected": "替换",
-        "action": "Click",
-        "roi": [
-            735,
-            539,
-            231,
-            74
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "替换",
+                "roi": [
+                    735,
+                    539,
+                    231,
+                    74
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-3"
@@ -2276,30 +2902,42 @@
         }
     },
     "副官关闭2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/副官关闭.png",
-        "roi": [
-            1076,
-            86,
-            70,
-            65
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/副官关闭.png",
+                "roi": [
+                    1076,
+                    86,
+                    70,
+                    65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-3"
         ]
     },
     "进入沉默战士决战E6-3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/E6-3.png",
-        "roi": [
-            1065,
-            324,
-            105,
-            79
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/E6-3.png",
+                "roi": [
+                    1065,
+                    324,
+                    105,
+                    79
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战决策4"
@@ -2312,8 +2950,12 @@
         }
     },
     "决战决策4": {
-        "recognition": "TemplateMatch",
-        "template": "决战/决战编队.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
         "timeout": 120000,
         "next": [
             "[JumpBack]重新连接",
@@ -2348,37 +2990,47 @@
         }
     },
     "决战检测紫貂技能3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/紫貂技能.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "order_by": "Score",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "enabled": false,
         "focus": {
             "Node.Recognition.Succeeded": "使用紫貂技能"
         }
     },
     "决战识别boss点3": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/boss1.png",
-            "决战/boss2.png"
-        ],
-        "roi": [
-            922,
-            28,
-            318,
-            481
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "决战/boss1.png",
+                    "决战/boss2.png"
+                ],
+                "roi": [
+                    922,
+                    28,
+                    318,
+                    481
+                ],
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
         "timeout": 120000,
-        "order_by": "Score",
-        "threshold": 0.95,
         "next": [
             "[JumpBack]重新连接",
             "决战进入编队界面",
@@ -2406,21 +3058,31 @@
         }
     },
     "决战使用奇尔沙治技能": {
-        "recognition": "TemplateMatch",
-        "template": "决战/奇尔沙治技能.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "action": "Click",
-        "roi": [
-            228,
-            587,
-            114,
-            114
-        ]
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/奇尔沙治技能.png",
+                "order_by": "Score",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "决战沉默战士E6完成": {
-        "recognition": "OCR",
-        "expected": "重置关卡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "重置关卡"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "开始自动决战",
@@ -2428,24 +3090,36 @@
         ]
     },
     "决战结束": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动退出2.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动退出2.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "任务结束"
         ]
     },
     "决战解装": {
-        "recognition": "OCR",
-        "expected": "解装",
-        "roi": [
-            398,
-            362,
-            487,
-            85
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "解装",
+                "roi": [
+                    398,
+                    362,
+                    487,
+                    85
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战船舱满退出"
@@ -2462,37 +3136,49 @@
         }
     },
     "决战船舱满退出": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "green_mask": true,
-        "action": "Click"
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "决战大破修理": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
-        "connected": true,
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战大破修理",
@@ -2501,25 +3187,31 @@
         ]
     },
     "决战中破修理": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
-        "action": "Click",
-        "connected": true,
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ],
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "决战大破修理",

@@ -1,8 +1,14 @@
 {
     "自动修船": {
-        "recognition": "TemplateMatch",
-        "template": "通用/修理舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/修理舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "post_delay": 1000,
         "next": [
@@ -11,9 +17,15 @@
         ]
     },
     "选择修理舰船": {
-        "recognition": "TemplateMatch",
-        "template": "通用/选择舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/选择舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "快速修理",
@@ -23,21 +35,29 @@
         ]
     },
     "快速修理": {
-        "recognition": "TemplateMatch",
-        "template": "通用/快速修理.png",
-        "roi": [
-            568,
-            102,
-            85,
-            41
-        ],
-        "action": "Click",
-        "target": [
-            591,
-            114,
-            42,
-            15
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/快速修理.png",
+                "roi": [
+                    568,
+                    102,
+                    85,
+                    41
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    591,
+                    114,
+                    42,
+                    15
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "大破检测",
@@ -46,24 +66,30 @@
         ]
     },
     "大破检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            53,
-            518,
-            1168,
-            14
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    53,
+                    518,
+                    1168,
+                    14
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "大破检测",
@@ -73,24 +99,30 @@
         ]
     },
     "中破检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            53,
-            518,
-            1168,
-            14
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    53,
+                    518,
+                    1168,
+                    14
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "大破检测",
@@ -100,9 +132,15 @@
         ]
     },
     "退出修理": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出修理.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出修理.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "post_delay": 1000,
         "next": [
@@ -112,14 +150,26 @@
         ]
     },
     "退出浴场": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出浴场.png",
-        "action": "Click"
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出浴场.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "自动入浴": {
-        "recognition": "TemplateMatch",
-        "template": "通用/修理舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/修理舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "post_delay": 1000,
         "next": [
@@ -128,24 +178,36 @@
         ]
     },
     "选择入浴舰船": {
-        "recognition": "TemplateMatch",
-        "template": "通用/选择舰船.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/选择舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "全部入浴"
         ]
     },
     "全部入浴": {
-        "recognition": "OCR",
-        "expected": "全部入浴",
-        "roi": [
-            817,
-            98,
-            169,
-            48
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "全部入浴",
+                "roi": [
+                    817,
+                    98,
+                    169,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出修理",

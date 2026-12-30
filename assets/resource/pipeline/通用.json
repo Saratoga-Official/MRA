@@ -1,23 +1,31 @@
 {
     "点击加速": {
-        "recognition": "OCR",
-        "expected": [
-            "\\d+-\\d+"
-        ],
-        "roi": [
-            516,
-            7,
-            332,
-            64
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "\\d+-\\d+"
+                ],
+                "roi": [
+                    516,
+                    7,
+                    332,
+                    64
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "on_error": [],
         "pre_delay": 0,
         "post_delay": 0,
         "post_wait_freezes": 0
     },
     "任务出错": {
-        "action": "StopTask",
+        "action": {
+            "type": "StopTask"
+        },
         "on_error": [],
         "post_wait_freezes": 0,
         "focus": {
@@ -32,15 +40,21 @@
         }
     },
     "重新连接": {
-        "recognition": "OCR",
-        "expected": "重试",
-        "roi": [
-            570,
-            385,
-            142,
-            48
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "重试",
+                "roi": [
+                    570,
+                    385,
+                    142,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "focus": {
             "Node.Recognition.Succeeded": {
                 "content": "<span style=\"color: red;\">网络断开</span>",
@@ -53,15 +67,21 @@
         }
     },
     "退出": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "通用/退出.png",
-            "通用/退出公告.png",
-            "战斗/活动退出.png",
-            "战斗/活动退出2.png"
-        ],
-        "green_mask": true,
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "通用/退出.png",
+                    "通用/退出公告.png",
+                    "战斗/活动退出.png",
+                    "战斗/活动退出2.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000
     },
     "节点1阵型": {
@@ -804,34 +824,46 @@
         "on_error": []
     },
     "任务结束": {
-        "action": "StopTask",
+        "action": {
+            "type": "StopTask"
+        },
         "post_wait_freezes": 0,
         "on_error": []
     },
     "点击确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "roi": [
-            577,
-            389,
-            130,
-            39
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    577,
+                    389,
+                    130,
+                    39
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0
     },
     "选择战况": {
-        "recognition": "OCR",
-        "expected": [
-            "选择战况",
-            "选择战況"
-        ],
-        "roi": [
-            556,
-            11,
-            174,
-            44
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "选择战况",
+                    "选择战況"
+                ],
+                "roi": [
+                    556,
+                    11,
+                    174,
+                    44
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "随便选一个",
@@ -839,15 +871,27 @@
         ]
     },
     "随便选一个": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/选择战况.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/选择战况.png"
+            }
+        },
         "post_wait_freezes": 0,
-        "action": "Click"
+        "action": {
+            "type": "Click"
+        }
     },
     "领取奖励": {
-        "recognition": "TemplateMatch",
-        "template": "通用/领取奖励.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/领取奖励.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 5000,
         "next": [
             "[JumpBack]重新连接",
@@ -856,18 +900,28 @@
         ]
     },
     "确认领取奖励": {
-        "recognition": "TemplateMatch",
-        "template": "通用/确认.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/确认.png"
+            }
+        },
         "post_delay": 5000,
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "无动作结束"
         ]
     },
     "领奖舰船": {
-        "action": "Click",
-        "target": "领取奖励",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "领取奖励"
+            }
+        },
         "post_delay": 5000,
         "next": [
             "[JumpBack]重新连接",
@@ -920,34 +974,42 @@
         ]
     },
     "识别战斗优劣": {
-        "recognition": "Custom",
-        "custom_recognition": "dynamic_ocr",
-        "custom_recognition_param": {
-            "base_node": "通用OCR识别",
-            "items": [
-                {
-                    "key": "识别战斗优劣",
-                    "roi": [
-                        105,
-                        23,
-                        84,
-                        33
-                    ],
-                    "return_text": "已进入战斗："
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "dynamic_ocr",
+                "custom_recognition_param": {
+                    "base_node": "通用OCR识别",
+                    "items": [
+                        {
+                            "key": "识别战斗优劣",
+                            "roi": [
+                                105,
+                                23,
+                                84,
+                                33
+                            ],
+                            "return_text": "已进入战斗："
+                        }
+                    ]
                 }
-            ]
+            }
         },
         "max_hit": 1
     },
     "通用OCR识别": {
-        "recognition": "OCR",
-        "expected": [],
-        "roi": [
-            0,
-            0,
-            1,
-            1
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [],
+                "roi": [
+                    0,
+                    0,
+                    1,
+                    1
+                ]
+            }
+        }
     },
     "大退检测": {
         "recognition": {

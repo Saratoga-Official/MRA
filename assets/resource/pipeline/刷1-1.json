@@ -1,14 +1,22 @@
 {
     "狗粮1-1": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/1-1.png",
-        "action": "Click",
-        "target": [
-            1000,
-            250,
-            50,
-            50
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/1-1.png"
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1000,
+                    250,
+                    50,
+                    50
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮编队",
@@ -17,11 +25,17 @@
         ]
     },
     "狗粮编队": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/4队.png",
-        "order_by": "Score",
-        "threshold": 0.95,
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/4队.png",
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮自动补给",
@@ -29,15 +43,23 @@
         ]
     },
     "狗粮自动补给": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/对号.png",
-        "action": "Click",
-        "target": [
-            56,
-            661,
-            21,
-            22
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/对号.png"
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    56,
+                    661,
+                    21,
+                    22
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "换狗粮检测"
@@ -52,13 +74,17 @@
         ]
     },
     "换狗粮": {
-        "action": "Click",
-        "target": [
-            89,
-            203,
-            76,
-            258
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    89,
+                    203,
+                    76,
+                    258
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "点离队",
@@ -67,33 +93,51 @@
         ]
     },
     "点离队": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/离队.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/离队.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "换狗粮"
         ]
     },
     "点星星": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/星星.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/星星.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点排序"
         ]
     },
     "点排序": {
-        "recognition": "OCR",
-        "expected": "排列顺序",
-        "roi": [
-            1097,
-            334,
-            136,
-            97
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "排列顺序",
+                "roi": [
+                    1097,
+                    334,
+                    136,
+                    97
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点获得时间",
@@ -101,45 +145,63 @@
         ]
     },
     "点获得时间": {
-        "recognition": "OCR",
-        "expected": "获得时间",
-        "roi": [
-            382,
-            254,
-            160,
-            81
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "获得时间",
+                "roi": [
+                    382,
+                    254,
+                    160,
+                    81
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点排序确定"
         ]
     },
     "点排序确定": {
-        "recognition": "OCR",
-        "expected": "确定",
-        "roi": [
-            1026,
-            568,
-            190,
-            87
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确定",
+                "roi": [
+                    1026,
+                    568,
+                    190,
+                    87
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点类型"
         ]
     },
     "点类型": {
-        "recognition": "OCR",
-        "expected": "类型",
-        "roi": [
-            1104,
-            431,
-            129,
-            101
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "类型",
+                "roi": [
+                    1104,
+                    431,
+                    129,
+                    101
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点护卫",
@@ -147,43 +209,59 @@
         ]
     },
     "点护卫": {
-        "recognition": "OCR",
-        "expected": "护卫",
-        "roi": [
-            1123,
-            495,
-            123,
-            82
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "护卫",
+                "roi": [
+                    1123,
+                    495,
+                    123,
+                    82
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点类型确定"
         ]
     },
     "点类型确定": {
-        "recognition": "OCR",
-        "expected": "确定",
-        "roi": [
-            1026,
-            568,
-            190,
-            87
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确定",
+                "roi": [
+                    1026,
+                    568,
+                    190,
+                    87
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点狗粮"
         ]
     },
     "点狗粮": {
-        "action": "Click",
-        "target": [
-            83,
-            138,
-            73,
-            202
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    83,
+                    138,
+                    73,
+                    202
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "换人检测",
@@ -192,11 +270,15 @@
         ]
     },
     "狗粮编队检测": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/狗粮编队检测.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/狗粮编队检测.png",
+                "order_by": "Score",
+                "threshold": 0.95
+            }
+        },
         "post_wait_freezes": 0,
-        "order_by": "Score",
-        "threshold": 0.95,
         "next": [
             "[JumpBack]重新连接",
             "狗粮编队检测2",
@@ -204,15 +286,19 @@
         ]
     },
     "狗粮编队检测2": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/添加舰船.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png",
+                "roi": [
+                    26,
+                    136,
+                    219,
+                    415
+                ]
+            }
+        },
         "inverse": true,
-        "roi": [
-            26,
-            136,
-            219,
-            415
-        ],
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -222,24 +308,30 @@
         ]
     },
     "换人检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            59,
-            423,
-            141,
-            92
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    59,
+                    423,
+                    141,
+                    92
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点星星2",
@@ -247,24 +339,30 @@
         ]
     },
     "换人大破检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            59,
-            423,
-            141,
-            92
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    59,
+                    423,
+                    141,
+                    92
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点星星2",
@@ -272,24 +370,36 @@
         ]
     },
     "点星星2": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/星星.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/星星.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点排序2"
         ]
     },
     "点排序2": {
-        "recognition": "OCR",
-        "expected": "排列顺序",
-        "roi": [
-            1097,
-            334,
-            136,
-            97
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "排列顺序",
+                "roi": [
+                    1097,
+                    334,
+                    136,
+                    97
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点获得时间2",
@@ -297,43 +407,59 @@
         ]
     },
     "点获得时间2": {
-        "recognition": "OCR",
-        "expected": "获得时间",
-        "roi": [
-            382,
-            254,
-            160,
-            81
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "获得时间",
+                "roi": [
+                    382,
+                    254,
+                    160,
+                    81
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点排序确定2"
         ]
     },
     "点排序确定2": {
-        "recognition": "OCR",
-        "expected": "确定",
-        "roi": [
-            1026,
-            568,
-            190,
-            87
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确定",
+                "roi": [
+                    1026,
+                    568,
+                    190,
+                    87
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点狗粮2"
         ]
     },
     "点狗粮2": {
-        "action": "Click",
-        "target": [
-            225,
-            134,
-            72,
-            195
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    225,
+                    134,
+                    72,
+                    195
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "换人检测2",
@@ -342,24 +468,30 @@
         ]
     },
     "换人检测2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            59,
-            423,
-            141,
-            92
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    59,
+                    423,
+                    141,
+                    92
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮不满足出征要求"
@@ -376,24 +508,30 @@
         }
     },
     "换人大破检测2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            59,
-            423,
-            141,
-            92
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    59,
+                    423,
+                    141,
+                    92
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮不满足出征要求"
@@ -410,10 +548,16 @@
         }
     },
     "狗粮不满足出征要求": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -421,9 +565,15 @@
         ]
     },
     "狗粮开始出征": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始出征.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 90000,
         "post_wait_freezes": 0,
         "next": [
@@ -435,9 +585,15 @@
         ]
     },
     "狗粮船舱满": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/关闭船舱满提醒.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/关闭船舱满提醒.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -455,10 +611,16 @@
         }
     },
     "退出狗粮": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -466,9 +628,15 @@
         ]
     },
     "狗粮开始战斗": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始战斗.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始战斗.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 90000,
         "post_wait_freezes": 0,
         "next": [
@@ -502,15 +670,21 @@
         ]
     },
     "狗粮点击继续": {
-        "recognition": "OCR",
-        "expected": "点击继续",
-        "roi": [
-            957,
-            577,
-            322,
-            142
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "点击继续",
+                "roi": [
+                    957,
+                    577,
+                    322,
+                    142
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮再点继续"
@@ -537,32 +711,48 @@
         ]
     },
     "狗粮回港": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/回港.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/回港.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮回到关卡"
         ]
     },
     "狗粮大破回港": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/大破回港.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/大破回港.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "狗粮回到关卡"
         ]
     },
     "狗粮回到关卡": {
-        "recognition": "OCR",
-        "expected": "第[一|二|三|四|五|六|七|八|九|十]章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第[一|二|三|四|五|六|七|八|九|十]章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查远征",
@@ -579,14 +769,18 @@
         ]
     },
     "狗粮检测刷满": {
-        "recognition": "OCR",
-        "expected": "^500/500$",
-        "roi": [
-            1153,
-            19,
-            89,
-            30
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^500/500$",
+                "roi": [
+                    1153,
+                    19,
+                    89,
+                    30
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "任务结束"

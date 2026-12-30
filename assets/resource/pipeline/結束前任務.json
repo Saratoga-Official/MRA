@@ -14,32 +14,44 @@
         ]
     },
     "结束前退出": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
         "post_delay": 1000,
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "收尾工作"
         ]
     },
     "点击任务": {
-        "recognition": "OCR",
-        "expected": "任务",
-        "roi": [
-            877,
-            664,
-            57,
-            32
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "任务",
+                "roi": [
+                    877,
+                    664,
+                    57,
+                    32
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "全部领取",
@@ -47,9 +59,15 @@
         ]
     },
     "全部领取": {
-        "recognition": "TemplateMatch",
-        "template": "通用/全部领取.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/全部领取.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000,
         "next": [
             "[JumpBack]重新连接",
@@ -58,19 +76,31 @@
         ]
     },
     "确认全部领取奖励": {
-        "recognition": "TemplateMatch",
-        "template": "通用/确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出任务"
         ]
     },
     "退出任务": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000,
         "next": [
             "[JumpBack]重新连接",
@@ -82,25 +112,37 @@
         ]
     },
     "点击船坞": {
-        "recognition": "OCR",
-        "expected": "船坞",
-        "roi": [
-            1021,
-            664,
-            60,
-            30
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "船坞",
+                "roi": [
+                    1021,
+                    664,
+                    60,
+                    30
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "自动入浴"
         ]
     },
     "退出船坞": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000,
         "next": [
             "[JumpBack]重新连接",
@@ -108,7 +150,11 @@
         ]
     },
     "关闭游戏": {
-        "action": "StopApp",
-        "package": "com.huanmeng.zhanjian2"
+        "action": {
+            "type": "StopApp",
+            "param": {
+                "package": "com.huanmeng.zhanjian2"
+            }
+        }
     }
 }

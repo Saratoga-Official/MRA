@@ -1,6 +1,8 @@
 {
     "立体强袭开始": {
-        "action": "DoNothing",
+        "action": {
+            "type": "DoNothing"
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -8,9 +10,15 @@
         ]
     },
     "立体强袭紧急情况": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动紧急情况.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动紧急情况.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 0,
         "post_delay": 1000,
         "next": [
@@ -22,9 +30,15 @@
         }
     },
     "立体强袭不处理": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动不处理.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动不处理.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -39,14 +53,18 @@
         }
     },
     "立体强袭检测等级": {
-        "recognition": "OCR",
-        "expected": "110",
-        "roi": [
-            88,
-            408,
-            31,
-            15
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "110",
+                "roi": [
+                    88,
+                    408,
+                    31,
+                    15
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出立体强袭"
@@ -64,16 +82,24 @@
         }
     },
     "立体强袭自动补给": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/对号.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/对号.png"
+            }
+        },
         "inverse": true,
-        "action": "Click",
-        "target": [
-            56,
-            661,
-            21,
-            22
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    56,
+                    661,
+                    21,
+                    22
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭自动补给",
@@ -84,28 +110,32 @@
         ]
     },
     "立体强袭修理检测大破": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭快速修理"
         ],
-        "connected": true,
         "focus": {
             "Node.Recognition.Succeeded": {
                 "content": "<span style=\"color: red;\">检测到大破舰船</span>",
@@ -117,28 +147,32 @@
         }
     },
     "立体强袭修理检测中破": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ],
+                "connected": true
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭快速修理"
         ],
-        "connected": true,
         "focus": {
             "Node.Recognition.Succeeded": {
                 "content": "<span style=\"color: red;\">检测到中破舰船</span>",
@@ -150,9 +184,15 @@
         }
     },
     "立体强袭快速修理": {
-        "recognition": "OCR",
-        "expected": "快速修理",
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速修理"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭修理大破舰船",
@@ -160,25 +200,31 @@
         ]
     },
     "立体强袭修理大破舰船": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "action": "Click",
-        "connected": true,
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭修理大破舰船",
@@ -187,25 +233,31 @@
         ]
     },
     "立体强袭修理中破舰船": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            233,
-            172,
-            25
-        ],
-        "upper": [
-            237,
-            182,
-            52
-        ],
-        "action": "Click",
-        "connected": true,
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ],
+                "connected": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭修理大破舰船",
@@ -214,9 +266,15 @@
         ]
     },
     "立体强袭开始出征": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始出征.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000,
         "next": [
             "[JumpBack]重新连接",
@@ -227,9 +285,15 @@
         }
     },
     "立体强袭前进": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动前进.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动前进.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -241,10 +305,16 @@
         }
     },
     "退出立体强袭": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -253,9 +323,15 @@
         ]
     },
     "立体强袭开始战斗": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/开始战斗.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始战斗.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭阵型"
@@ -265,17 +341,23 @@
         }
     },
     "立体强袭阵型": {
-        "recognition": "OCR",
-        "expected": [
-            "单横阵"
-        ],
-        "roi": [
-            702,
-            99,
-            560,
-            612
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "单横阵"
+                ],
+                "roi": [
+                    702,
+                    99,
+                    560,
+                    612
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 90000,
         "next": [
             "[JumpBack]重新连接",
@@ -315,9 +397,15 @@
         }
     },
     "立体强袭点击继续": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/点击继续.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/点击继续.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -348,9 +436,15 @@
         ]
     },
     "立体强袭退出2": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动退出2.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动退出2.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭确认",
@@ -358,9 +452,15 @@
         ]
     },
     "立体强袭确认": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "立体强袭无限战斗",

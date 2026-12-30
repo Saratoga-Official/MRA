@@ -9,18 +9,22 @@
         ]
     },
     "处于建造界面": {
-        "recognition": "OCR",
-        "expected": [
-            "建造完成",
-            "开始建造",
-            "快速建造"
-        ],
-        "roi": [
-            940,
-            137,
-            231,
-            530
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "建造完成",
+                    "开始建造",
+                    "快速建造"
+                ],
+                "roi": [
+                    940,
+                    137,
+                    231,
+                    530
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造完成",
@@ -30,64 +34,90 @@
         ]
     },
     "建造进入菜单": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ],
-        "action": "Click",
-        "target": [
-            45,
-            630,
-            38,
-            28
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    45,
+                    630,
+                    38,
+                    28
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造"
         ]
     },
     "退出建造": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
         "post_delay": 1000,
-        "action": "Click"
+        "action": {
+            "type": "Click"
+        }
     },
     "点击建造": {
-        "recognition": "OCR",
-        "expected": "建造",
-        "roi": [
-            54,
-            224,
-            70,
-            36
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "建造",
+                "roi": [
+                    54,
+                    224,
+                    70,
+                    36
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造2"
         ]
     },
     "点击建造2": {
-        "recognition": "OCR",
-        "expected": "建造",
-        "roi": [
-            477,
-            245,
-            87,
-            41
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "建造",
+                "roi": [
+                    477,
+                    245,
+                    87,
+                    41
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造完成",
@@ -97,15 +127,21 @@
         ]
     },
     "点击建造完成": {
-        "recognition": "OCR",
-        "expected": "建造完成",
-        "roi": [
-            940,
-            137,
-            231,
-            530
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "建造完成",
+                "roi": [
+                    940,
+                    137,
+                    231,
+                    530
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造解装",
@@ -116,15 +152,21 @@
         }
     },
     "建造解装": {
-        "recognition": "OCR",
-        "expected": "解装",
-        "roi": [
-            436,
-            387,
-            107,
-            41
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "解装",
+                "roi": [
+                    436,
+                    387,
+                    107,
+                    41
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造结束退出"
@@ -142,34 +184,46 @@
         "enabled": false
     },
     "建造结束退出": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true,
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ]
+            }
+        },
         "post_delay": 1000,
-        "action": "Click",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造结束退出2"
         ]
     },
     "建造结束退出2": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true,
+                "roi": [
+                    13,
+                    627,
+                    74,
+                    73
+                ]
+            }
+        },
         "post_delay": 1000,
-        "roi": [
-            13,
-            627,
-            74,
-            73
-        ],
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]领取奖励",
@@ -178,13 +232,17 @@
         ]
     },
     "建造获得舰船": {
-        "action": "Click",
-        "target": [
-            1020,
-            15,
-            161,
-            34
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1020,
+                    15,
+                    161,
+                    34
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造完成",
@@ -193,15 +251,21 @@
         ]
     },
     "点击开始建造": {
-        "recognition": "OCR",
-        "expected": "开始建造",
-        "roi": [
-            940,
-            137,
-            231,
-            530
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "开始建造",
+                "roi": [
+                    940,
+                    137,
+                    231,
+                    530
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造调整公式"
@@ -211,15 +275,21 @@
         }
     },
     "点击快速建造": {
-        "recognition": "OCR",
-        "expected": "快速建造",
-        "roi": [
-            940,
-            137,
-            231,
-            530
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速建造",
+                "roi": [
+                    940,
+                    137,
+                    231,
+                    530
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "点击建造完成"
@@ -230,13 +300,17 @@
         }
     },
     "建造调整公式": {
-        "recognition": "OCR",
-        "expected": [
-            "燃料",
-            "弹药",
-            "钢材",
-            "铝材"
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "燃料",
+                    "弹药",
+                    "钢材",
+                    "铝材"
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造燃料1",
@@ -256,28 +330,36 @@
         ]
     },
     "建造燃料1": {
-        "recognition": "TemplateMatch",
-        "template": "建造/5.png",
-        "roi": [
-            253,
-            254,
-            61,
-            74
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/5.png",
+                "roi": [
+                    253,
+                    254,
+                    61,
+                    74
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            285,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            285,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    285,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    285,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造燃料1",
@@ -297,28 +379,36 @@
         ]
     },
     "建造燃料2": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            325,
-            252,
-            70,
-            78
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    325,
+                    252,
+                    70,
+                    78
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            360,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            360,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    360,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造燃料2",
@@ -337,28 +427,36 @@
         ]
     },
     "建造燃料3": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            409,
-            253,
-            63,
-            78
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    409,
+                    253,
+                    63,
+                    78
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            440,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            440,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    440,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    440,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造燃料3",
@@ -376,28 +474,36 @@
         ]
     },
     "建造弹药1": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            744,
-            254,
-            69,
-            78
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    744,
+                    254,
+                    69,
+                    78
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            780,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            780,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    780,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    780,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造弹药1",
@@ -414,28 +520,36 @@
         ]
     },
     "建造弹药2": {
-        "recognition": "TemplateMatch",
-        "template": "建造/3.png",
-        "roi": [
-            818,
-            256,
-            76,
-            73
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/3.png",
+                "roi": [
+                    818,
+                    256,
+                    76,
+                    73
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            855,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            855,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    855,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    855,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造弹药2",
@@ -451,28 +565,36 @@
         ]
     },
     "建造弹药3": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            903,
-            252,
-            65,
-            77
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    903,
+                    252,
+                    65,
+                    77
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            935,
-            295,
-            1,
-            1
-        ],
-        "end": [
-            935,
-            225,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    935,
+                    295,
+                    1,
+                    1
+                ],
+                "end": [
+                    935,
+                    225,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造弹药3",
@@ -487,28 +609,36 @@
         ]
     },
     "建造钢材1": {
-        "recognition": "TemplateMatch",
-        "template": "建造/6.png",
-        "roi": [
-            254,
-            549,
-            60,
-            71
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/6.png",
+                "roi": [
+                    254,
+                    549,
+                    60,
+                    71
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            285,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            285,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    285,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    285,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造钢材1",
@@ -522,28 +652,36 @@
         ]
     },
     "建造钢材2": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            327,
-            548,
-            64,
-            73
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    327,
+                    548,
+                    64,
+                    73
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            360,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            360,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    360,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造钢材2",
@@ -556,28 +694,36 @@
         ]
     },
     "建造钢材3": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            409,
-            547,
-            64,
-            74
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    409,
+                    547,
+                    64,
+                    74
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            440,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            440,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    440,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    440,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造钢材3",
@@ -589,28 +735,36 @@
         ]
     },
     "建造铝材1": {
-        "recognition": "TemplateMatch",
-        "template": "建造/3.png",
-        "roi": [
-            747,
-            544,
-            63,
-            75
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/3.png",
+                "roi": [
+                    747,
+                    544,
+                    63,
+                    75
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            780,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            780,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    780,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    780,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造铝材1",
@@ -621,28 +775,36 @@
         ]
     },
     "建造铝材2": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            819,
-            546,
-            74,
-            72
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    819,
+                    546,
+                    74,
+                    72
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            855,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            855,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    855,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    855,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造铝材2",
@@ -652,28 +814,36 @@
         ]
     },
     "建造铝材3": {
-        "recognition": "TemplateMatch",
-        "template": "建造/0.png",
-        "roi": [
-            906,
-            549,
-            59,
-            69
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "建造/0.png",
+                "roi": [
+                    906,
+                    549,
+                    59,
+                    69
+                ]
+            }
+        },
         "inverse": true,
-        "action": "Swipe",
-        "begin": [
-            935,
-            585,
-            1,
-            1
-        ],
-        "end": [
-            935,
-            515,
-            1,
-            1
-        ],
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    935,
+                    585,
+                    1,
+                    1
+                ],
+                "end": [
+                    935,
+                    515,
+                    1,
+                    1
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造铝材3",
@@ -682,15 +852,21 @@
         ]
     },
     "点击批量建造按钮": {
-        "recognition": "OCR",
-        "expected": "批量建造",
-        "roi": [
-            1071,
-            542,
-            157,
-            49
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "批量建造",
+                "roi": [
+                    1071,
+                    542,
+                    157,
+                    49
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造解装",
@@ -702,43 +878,59 @@
         }
     },
     "批量建造MAX": {
-        "recognition": "OCR",
-        "expected": "MAX",
-        "roi": [
-            840,
-            248,
-            73,
-            41
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "MAX",
+                "roi": [
+                    840,
+                    248,
+                    73,
+                    41
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "批量建造确认"
         ]
     },
     "批量建造确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "roi": [
-            426,
-            473,
-            120,
-            39
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    426,
+                    473,
+                    120,
+                    39
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "建造获得舰船2"
         ]
     },
     "建造获得舰船2": {
-        "action": "Click",
-        "target": [
-            1020,
-            15,
-            161,
-            34
-        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1020,
+                    15,
+                    161,
+                    34
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "处于建造界面2",
@@ -746,18 +938,22 @@
         ]
     },
     "处于建造界面2": {
-        "recognition": "OCR",
-        "expected": [
-            "建造完成",
-            "开始建造",
-            "快速建造"
-        ],
-        "roi": [
-            940,
-            137,
-            231,
-            530
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "建造完成",
+                    "开始建造",
+                    "快速建造"
+                ],
+                "roi": [
+                    940,
+                    137,
+                    231,
+                    530
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "开始自动建造",
@@ -767,15 +963,21 @@
         ]
     },
     "点击建造按钮": {
-        "recognition": "OCR",
-        "expected": "建造",
-        "roi": [
-            1080,
-            611,
-            141,
-            55
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "建造",
+                "roi": [
+                    1080,
+                    611,
+                    141,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "开始自动建造",

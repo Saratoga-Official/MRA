@@ -1,7 +1,11 @@
 {
     "开始唤醒": {
-        "action": "StartApp",
-        "package": "com.huanmeng.zhanjian2/com.unity3d.player.UnityPlayerActivity",
+        "action": {
+            "type": "StartApp",
+            "param": {
+                "package": "com.huanmeng.zhanjian2/com.unity3d.player.UnityPlayerActivity"
+            }
+        },
         "post_delay": 5000,
         "next": [
             "[JumpBack]重新连接",
@@ -23,32 +27,42 @@
         ]
     },
     "开始退出": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "通用/退出.png",
-            "通用/退出公告.png",
-            "战斗/活动退出.png",
-            "战斗/活动退出2.png"
-        ],
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "通用/退出.png",
+                    "通用/退出公告.png",
+                    "战斗/活动退出.png",
+                    "战斗/活动退出2.png"
+                ],
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000
     },
     "游戏更新": {
-        "recognition": "OCR",
-        "expected": "有新的内容需要更新",
-        "roi": [
-            366,
-            223,
-            572,
-            255
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "有新的内容需要更新",
+                "roi": [
+                    366,
+                    223,
+                    572,
+                    255
+                ]
+            }
+        },
         "post_delay": 5000,
         "next": [
             "[JumpBack]重新连接",
@@ -56,15 +70,21 @@
         ]
     },
     "更新确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "roi": [
-            366,
-            223,
-            572,
-            255
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    366,
+                    223,
+                    572,
+                    255
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 300000,
         "post_delay": 5000,
         "next": [
@@ -77,31 +97,43 @@
         ]
     },
     "正在更新": {
-        "recognition": "OCR",
-        "expected": [
-            "正在为您",
-            "为您下载",
-            "下载更新",
-            "更新资源"
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "正在为您",
+                    "为您下载",
+                    "下载更新",
+                    "更新资源"
+                ]
+            }
+        },
         "timeout": 300000
     },
     "更换区服": {
-        "recognition": "OCR",
-        "expected": "胡德",
-        "roi": [
-            990,
-            494,
-            217,
-            57
-        ],
-        "action": "Click",
-        "target": [
-            990,
-            494,
-            217,
-            57
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "胡德",
+                "roi": [
+                    990,
+                    494,
+                    217,
+                    57
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    990,
+                    494,
+                    217,
+                    57
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择区服",
@@ -111,29 +143,39 @@
         "enabled": false
     },
     "选择区服": {
-        "recognition": "OCR",
-        "expected": "胡德",
-        "roi": [
-            829,
-            4,
-            444,
-            609
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "胡德",
+                "roi": [
+                    829,
+                    4,
+                    444,
+                    609
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "进入游戏"
         ]
     },
     "切换大区": {
-        "recognition": "OCR",
-        "expected": "切换大区",
-        "roi": [
-            1043,
-            640,
-            153,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "切换大区",
+                "roi": [
+                    1043,
+                    640,
+                    153,
+                    52
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "任务出错"
@@ -153,8 +195,12 @@
         }
     },
     "进入游戏前": {
-        "recognition": "TemplateMatch",
-        "template": "通用/进入游戏.png",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/进入游戏.png"
+            }
+        },
         "timeout": 300000,
         "post_delay": 5000,
         "next": [
@@ -164,9 +210,15 @@
         ]
     },
     "进入游戏": {
-        "recognition": "TemplateMatch",
-        "template": "通用/进入游戏.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/进入游戏.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出公告",
@@ -177,25 +229,37 @@
         ]
     },
     "主界面": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出主界面"
         ]
     },
     "退出主界面": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 2000,
         "next": [
             "[JumpBack]重新连接",
@@ -206,10 +270,16 @@
         ]
     },
     "退出公告": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出公告.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出公告.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "退出公告",
@@ -219,9 +289,15 @@
         ]
     },
     "登录奖励": {
-        "recognition": "TemplateMatch",
-        "template": "通用/领取奖励.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/领取奖励.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 3000,
         "next": [
             "[JumpBack]重新连接",
@@ -230,8 +306,12 @@
         ]
     },
     "登录舰船奖励": {
-        "action": "Click",
-        "target": "登录奖励",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "登录奖励"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "确认领取登录奖励",
@@ -243,9 +323,15 @@
         ]
     },
     "确认领取登录奖励": {
-        "recognition": "TemplateMatch",
-        "template": "通用/确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "小长春的赠礼",
@@ -253,41 +339,63 @@
         ]
     },
     "小长春的赠礼": {
-        "recognition": "TemplateMatch",
-        "template": "通用/立即领取.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/立即领取.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "确认领取小长春的赠礼"
         ]
     },
     "确认领取小长春的赠礼": {
-        "recognition": "TemplateMatch",
-        "template": "通用/确认.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/确认.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "关闭小长春的赠礼"
         ]
     },
     "关闭小长春的赠礼": {
-        "recognition": "TemplateMatch",
-        "template": "通用/关闭谢礼.png",
-        "action": "Click",
-        "green_mask": true,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/关闭谢礼.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "结束开始唤醒"
         ]
     },
     "结束开始唤醒": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        }
     }
 }

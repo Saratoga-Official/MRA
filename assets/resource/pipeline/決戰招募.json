@@ -1,130 +1,188 @@
 {
     "决战招募识别": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "标准招募扫描"
         ]
     },
     "决战招募": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "普通招募扫描"
         ]
     },
     "关闭招募": {
-        "recognition": "OCR",
-        "expected": "关闭",
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "关闭"
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "招募界面识别": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "战备舰队获取"
+            }
+        }
     },
     "招募卡识别": {
-        "recognition": "OCR",
-        "expected": [
-            "潜艇",
-            "导潜"
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "潜艇",
+                    "导潜"
+                ]
+            }
+        }
     },
     "招募加号识别": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ]
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "决战/+1.png",
+                    "决战/+2.png",
+                    "决战/+3.png"
+                ]
+            }
+        }
     },
     "招募可用识别": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ]
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    248,
+                    510,
+                    629,
+                    11
+                ],
+                "upper": [
+                    255,
+                    255,
+                    255
+                ],
+                "lower": [
+                    208,
+                    229,
+                    251
+                ]
+            }
+        }
     },
     "招募刷新识别": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            194
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ]
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    399,
+                    646,
+                    187,
+                    42
+                ],
+                "lower": [
+                    30,
+                    114,
+                    194
+                ],
+                "upper": [
+                    30,
+                    114,
+                    194
+                ]
+            }
+        }
     },
     "招募刷新识别开局": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            193
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ]
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    399,
+                    646,
+                    187,
+                    42
+                ],
+                "lower": [
+                    30,
+                    114,
+                    193
+                ],
+                "upper": [
+                    30,
+                    114,
+                    194
+                ]
+            }
+        }
     },
     "招募确定识别": {
-        "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png"
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/战备舰队获取确定.png"
+            }
+        }
     },
     "招募撤退识别": {
-        "recognition": "TemplateMatch",
-        "template": "决战/放弃撤退.png"
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/放弃撤退.png"
+            }
+        }
     },
     "招募确认退出识别": {
-        "recognition": "TemplateMatch",
-        "template": "决战/确认退出.png"
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/确认退出.png"
+            }
+        }
     },
     "招募关键一击识别": {
-        "recognition": "OCR",
-        "expected": [
-            "关键一击"
-        ],
-        "roi": [
-            907,
-            490,
-            109,
-            24
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "关键一击"
+                ],
+                "roi": [
+                    907,
+                    490,
+                    109,
+                    24
+                ]
+            }
+        }
     },
     "决战寻找特定舰船": {
-        "recognition": "OCR",
-        "expected": [
-            "U-1206"
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "U-1206"
+                ]
+            }
+        }
     },
     "开局招募扫描": {
         "recognition": {
@@ -136,7 +194,9 @@
                 }
             }
         },
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "决战_招募路由"
         ]
@@ -151,7 +211,9 @@
                 }
             }
         },
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "决战_招募路由"
         ]
@@ -166,7 +228,9 @@
                 }
             }
         },
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "决战_招募路由"
         ]
@@ -181,7 +245,9 @@
                 }
             }
         },
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "决战_招募路由"
         ]
@@ -196,7 +262,9 @@
                 }
             }
         },
-        "action": "Click",
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "决战_招募路由"
         ]

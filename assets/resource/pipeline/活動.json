@@ -6,14 +6,18 @@
         ]
     },
     "活动不导航": {
-        "recognition": "OCR",
-        "expected": "出击准备",
-        "roi": [
-            980,
-            581,
-            254,
-            75
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出击准备",
+                "roi": [
+                    980,
+                    581,
+                    254,
+                    75
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "战斗次数"
@@ -30,15 +34,21 @@
         ]
     },
     "活动入口导航": {
-        "recognition": "TemplateMatch",
-        "template": "活动导航/{活动入口模板名称}.png",
-        "action": "Click",
-        "roi": [
-            1083,
-            195,
-            191,
-            317
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "活动导航/{活动入口模板名称}.png",
+                "roi": [
+                    1083,
+                    195,
+                    191,
+                    317
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_wait_freezes": 500,
         "pre_delay": 0,
         "post_delay": 0,
@@ -54,15 +64,21 @@
         }
     },
     "活动困难模式": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/活动困难模式.png",
-        "roi": [
-            1,
-            616,
-            157,
-            72
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/活动困难模式.png",
+                "roi": [
+                    1,
+                    616,
+                    157,
+                    72
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "enabled": false,
         "focus": {
@@ -70,9 +86,15 @@
         }
     },
     "关卡入口导航": {
-        "recognition": "TemplateMatch",
-        "template": "活动导航/{关卡入口模板名称}.png",
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "活动导航/{关卡入口模板名称}.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "post_delay": 1000,
         "next": [
             "[JumpBack]重新连接",
@@ -87,14 +109,18 @@
         }
     },
     "点错了检测": {
-        "recognition": "OCR",
-        "expected": "是否跳转前往预定页面",
-        "roi": [
-            494,
-            256,
-            294,
-            77
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "是否跳转前往预定页面",
+                "roi": [
+                    494,
+                    256,
+                    294,
+                    77
+                ]
+            }
+        },
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 500,
@@ -105,33 +131,43 @@
         ]
     },
     "点错了取消": {
-        "recognition": "OCR",
-        "expected": "取消",
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "取消",
+                "roi": [
+                    728,
+                    380,
+                    130,
+                    54
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "timeout": 900000,
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 0,
         "post_wait_freezes": 0,
-        "roi": [
-            728,
-            380,
-            130,
-            54
-        ],
         "next": [
             "活动入口导航"
         ]
     },
     "答题检测": {
-        "recognition": "OCR",
-        "expected": "是否进行答题",
-        "roi": [
-            538,
-            266,
-            192,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "是否进行答题",
+                "roi": [
+                    538,
+                    266,
+                    192,
+                    52
+                ]
+            }
+        },
         "post_delay": 2000,
         "next": [
             "[JumpBack]重新连接",
@@ -140,15 +176,21 @@
         ]
     },
     "答题确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "action": "Click",
-        "roi": [
-            411,
-            356,
-            145,
-            104
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "确认",
+                "roi": [
+                    411,
+                    356,
+                    145,
+                    104
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "enabled": false,
         "post_delay": 2000,
         "next": [
@@ -157,15 +199,21 @@
         ]
     },
     "答题取消": {
-        "recognition": "OCR",
-        "expected": "取消",
-        "action": "Click",
-        "roi": [
-            740,
-            381,
-            110,
-            55
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "取消",
+                "roi": [
+                    740,
+                    381,
+                    110,
+                    55
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "检查题目": {
         "next": [
@@ -177,23 +225,31 @@
         ]
     },
     "选择A": {
-        "recognition": "OCR",
-        "expected": [
-            "A"
-        ],
-        "roi": [
-            58,
-            311,
-            253,
-            70
-        ],
-        "action": "Click",
-        "target_offset": [
-            50,
-            0,
-            0,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "A"
+                ],
+                "roi": [
+                    58,
+                    311,
+                    253,
+                    70
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    50,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择确认",
@@ -202,23 +258,31 @@
         ]
     },
     "选择B": {
-        "recognition": "OCR",
-        "expected": [
-            "B"
-        ],
-        "roi": [
-            101,
-            384,
-            178,
-            65
-        ],
-        "action": "Click",
-        "target_offset": [
-            50,
-            0,
-            0,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "B"
+                ],
+                "roi": [
+                    101,
+                    384,
+                    178,
+                    65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    50,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择确认",
@@ -227,23 +291,31 @@
         ]
     },
     "选择C": {
-        "recognition": "OCR",
-        "expected": [
-            "C"
-        ],
-        "roi": [
-            71,
-            455,
-            196,
-            65
-        ],
-        "action": "Click",
-        "target_offset": [
-            50,
-            0,
-            0,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "C"
+                ],
+                "roi": [
+                    71,
+                    455,
+                    196,
+                    65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    50,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择确认",
@@ -252,23 +324,31 @@
         ]
     },
     "选择D": {
-        "recognition": "OCR",
-        "expected": [
-            "D"
-        ],
-        "roi": [
-            115,
-            516,
-            151,
-            80
-        ],
-        "action": "Click",
-        "target_offset": [
-            50,
-            0,
-            0,
-            0
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "D"
+                ],
+                "roi": [
+                    115,
+                    516,
+                    151,
+                    80
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    50,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择确认",
@@ -277,17 +357,23 @@
         ]
     },
     "选择确认": {
-        "recognition": "OCR",
-        "expected": [
-            "确认"
-        ],
-        "roi": [
-            1065,
-            647,
-            153,
-            62
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "确认"
+                ],
+                "roi": [
+                    1065,
+                    647,
+                    153,
+                    62
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "无脑取消",
@@ -297,27 +383,37 @@
         ]
     },
     "选择确认1": {
-        "recognition": "OCR",
-        "expected": [
-            "确认"
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查题目"
         ]
     },
     "正确答案": {
-        "recognition": "OCR",
-        "expected": [
-            "正确答案"
-        ],
-        "roi": [
-            901,
-            308,
-            303,
-            277
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "正确答案"
+                ],
+                "roi": [
+                    901,
+                    308,
+                    303,
+                    277
+                ]
+            }
+        },
         "next": [
             "[JumpBack]重新连接",
             "选择下一题",
@@ -325,34 +421,46 @@
         ]
     },
     "选择下一题": {
-        "recognition": "OCR",
-        "expected": [
-            "下一题"
-        ],
-        "roi": [
-            1065,
-            647,
-            153,
-            62
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "下一题"
+                ],
+                "roi": [
+                    1065,
+                    647,
+                    153,
+                    62
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查题目"
         ]
     },
     "无脑取消": {
-        "recognition": "OCR",
-        "expected": [
-            "取消"
-        ],
-        "roi": [
-            721,
-            382,
-            145,
-            51
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "取消"
+                ],
+                "roi": [
+                    721,
+                    382,
+                    145,
+                    51
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "检查题目"

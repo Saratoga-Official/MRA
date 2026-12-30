@@ -12,31 +12,43 @@
         ]
     },
     "退出出征": {
-        "recognition": "TemplateMatch",
-        "template": "通用/退出.png",
-        "roi": [
-            7,
-            5,
-            95,
-            705
-        ],
-        "green_mask": true,
-        "action": "Click",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "开始出征"
         ]
     },
     "点击出征": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "出征",
@@ -45,15 +57,21 @@
         ]
     },
     "重新点击出征": {
-        "recognition": "OCR",
-        "expected": "出征",
-        "roi": [
-            1198,
-            661,
-            71,
-            38
-        ],
-        "action": "Click",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "出征",
+                "roi": [
+                    1198,
+                    661,
+                    71,
+                    38
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "重新出征",
@@ -61,46 +79,62 @@
         ]
     },
     "出征": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/出征.png",
-        "action": "Click",
-        "threshold": 0.9,
-        "roi": [
-            144,
-            0,
-            174,
-            71
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/出征.png",
+                "threshold": 0.9,
+                "roi": [
+                    144,
+                    0,
+                    174,
+                    71
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "战斗次数"
         ]
     },
     "重新出征": {
-        "recognition": "TemplateMatch",
-        "template": "战斗/出征.png",
-        "action": "Click",
-        "threshold": 0.9,
-        "roi": [
-            144,
-            0,
-            174,
-            71
-        ],
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/出征.png",
+                "threshold": 0.9,
+                "roi": [
+                    144,
+                    0,
+                    174,
+                    71
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
         "next": [
             "[JumpBack]重新连接",
             "开始导航"
         ]
     },
     "导航前": {
-        "recognition": "OCR",
-        "expected": "第[一|二|三|四|五|六|七|八|九|十]章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第[一|二|三|四|五|六|七|八|九|十]章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -118,14 +152,18 @@
         "post_wait_freezes": 0
     },
     "第一章": {
-        "recognition": "OCR",
-        "expected": "第一章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第一章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -133,14 +171,18 @@
         ]
     },
     "第二章": {
-        "recognition": "OCR",
-        "expected": "第二章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第二章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -148,14 +190,18 @@
         ]
     },
     "第三章": {
-        "recognition": "OCR",
-        "expected": "第三章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第三章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -163,14 +209,18 @@
         ]
     },
     "第四章": {
-        "recognition": "OCR",
-        "expected": "第四章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第四章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -178,14 +228,18 @@
         ]
     },
     "第五章": {
-        "recognition": "OCR",
-        "expected": "第五章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第五章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -193,14 +247,18 @@
         ]
     },
     "第六章": {
-        "recognition": "OCR",
-        "expected": "第六章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第六章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -208,14 +266,18 @@
         ]
     },
     "第七章": {
-        "recognition": "OCR",
-        "expected": "第七章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第七章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -223,14 +285,18 @@
         ]
     },
     "第八章": {
-        "recognition": "OCR",
-        "expected": "第八章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第八章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -238,14 +304,18 @@
         ]
     },
     "第九章": {
-        "recognition": "OCR",
-        "expected": "第九章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第九章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -253,14 +323,18 @@
         ]
     },
     "第十章": {
-        "recognition": "OCR",
-        "expected": "第十章",
-        "roi": [
-            44,
-            369,
-            105,
-            52
-        ],
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第十章",
+                "roi": [
+                    44,
+                    369,
+                    105,
+                    52
+                ]
+            }
+        },
         "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
@@ -268,371 +342,559 @@
         ]
     },
     "1到2": {
-        "recognition": "OCR",
-        "expected": "第二章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第二章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "2到3": {
-        "recognition": "OCR",
-        "expected": "第三章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第三章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "3到4": {
-        "recognition": "OCR",
-        "expected": "第四章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第四章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "4到5": {
-        "recognition": "OCR",
-        "expected": "第五章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第五章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "5到6": {
-        "recognition": "OCR",
-        "expected": "第六章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第六章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "6到7": {
-        "recognition": "OCR",
-        "expected": "第七章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第七章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "7到8": {
-        "recognition": "OCR",
-        "expected": "第八章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第八章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "8到9": {
-        "recognition": "OCR",
-        "expected": "第九章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第九章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "9到10": {
-        "recognition": "OCR",
-        "expected": "第十章",
-        "roi": [
-            68,
-            457,
-            102,
-            53
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第十章",
+                "roi": [
+                    68,
+                    457,
+                    102,
+                    53
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "10到9": {
-        "recognition": "OCR",
-        "expected": "第九章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第九章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "9到8": {
-        "recognition": "OCR",
-        "expected": "第八章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第八章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "8到7": {
-        "recognition": "OCR",
-        "expected": "第七章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第七章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "7到6": {
-        "recognition": "OCR",
-        "expected": "第六章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第六章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "6到5": {
-        "recognition": "OCR",
-        "expected": "第五章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第五章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "5到4": {
-        "recognition": "OCR",
-        "expected": "第四章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第四章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "4到3": {
-        "recognition": "OCR",
-        "expected": "第三章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第三章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "3到2": {
-        "recognition": "OCR",
-        "expected": "第二章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第二章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "2到1": {
-        "recognition": "OCR",
-        "expected": "第一章",
-        "roi": [
-            77,
-            293,
-            88,
-            40
-        ],
-        "action": "Click"
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "第一章",
+                "roi": [
+                    77,
+                    293,
+                    88,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "X-1": {
-        "recognition": "OCR",
-        "expected": "\\d+-1",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            1236,
-            364,
-            22,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-1",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1236,
+                    364,
+                    22,
+                    18
+                ]
+            }
+        }
     },
     "X-2右": {
-        "recognition": "OCR",
-        "expected": "\\d+-2",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            1236,
-            364,
-            22,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-2",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1236,
+                    364,
+                    22,
+                    18
+                ]
+            }
+        }
     },
     "X-2左": {
-        "recognition": "OCR",
-        "expected": "\\d+-2",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            321,
-            362,
-            26,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-2",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    321,
+                    362,
+                    26,
+                    18
+                ]
+            }
+        }
     },
     "X-3右": {
-        "recognition": "OCR",
-        "expected": "\\d+-3",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            1236,
-            364,
-            22,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-3",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1236,
+                    364,
+                    22,
+                    18
+                ]
+            }
+        }
     },
     "X-3左": {
-        "recognition": "OCR",
-        "expected": "\\d+-3",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            321,
-            362,
-            26,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-3",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    321,
+                    362,
+                    26,
+                    18
+                ]
+            }
+        }
     },
     "X-4右": {
-        "recognition": "OCR",
-        "expected": "\\d+-4",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            1236,
-            364,
-            22,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-4",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1236,
+                    364,
+                    22,
+                    18
+                ]
+            }
+        }
     },
     "X-4左": {
-        "recognition": "OCR",
-        "expected": "\\d+-4",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            321,
-            362,
-            26,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-4",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    321,
+                    362,
+                    26,
+                    18
+                ]
+            }
+        }
     },
     "X-5右": {
-        "recognition": "OCR",
-        "expected": "\\d+-5",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            1236,
-            364,
-            22,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-5",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1236,
+                    364,
+                    22,
+                    18
+                ]
+            }
+        }
     },
     "X-5左": {
-        "recognition": "OCR",
-        "expected": "\\d+-5",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            321,
-            362,
-            26,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-5",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    321,
+                    362,
+                    26,
+                    18
+                ]
+            }
+        }
     },
     "X-6": {
-        "recognition": "OCR",
-        "expected": "\\d+-6",
-        "roi": [
-            933,
-            122,
-            207,
-            40
-        ],
-        "action": "Click",
-        "target": [
-            321,
-            362,
-            26,
-            18
-        ]
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "\\d+-6",
+                "roi": [
+                    933,
+                    122,
+                    207,
+                    40
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    321,
+                    362,
+                    26,
+                    18
+                ]
+            }
+        }
     }
 }

@@ -50,7 +50,7 @@ Counts reflect top-level node definitions, not defaults or runtime overrides. De
 
 | Field | What to check when editing |
 | --- | --- |
-| `recognition` / `action` | The repository uses both string fields and objects such as `{ "type": ..., "param": ... }`. Follow the node's existing structure. Common recognition types are `TemplateMatch`, `OCR`, and `Custom`; common actions are `Click`, `Swipe`, and `Custom`. |
+| `recognition` / `action` | All nodes use the explicit `{ "type": ..., "param": { ... } }` form; recognition fields (`roi`/`template`/`expected`/`lower`/`upper`, etc.) live in `recognition.param`, action fields (`target`/`target_offset`/`begin`/`end`/`custom_action`, etc.) live in `action.param`, and `param` is omitted when empty; node attributes such as `next`/`enabled`/`inverse`/`focus` stay at the top level. Common recognition types are `TemplateMatch`, `OCR`, `ColorMatch`, and `Custom`; common actions are `Click`, `Swipe`, and `Custom`. Task `pipeline_override` fragments may still use flat field names; the framework maps them into the corresponding `param`. |
 | `roi` / `template` / `expected` | The usual ROI format is `[x, y, width, height]`. Template paths are relative to `resource/image`; OCR `expected` can be a regular expression. Verify the area, match, and threshold against actual screenshots. |
 | `next` / `on_error` | Order matters: the first matching node runs. The default error successor is `任务出错`, but individual nodes can use their own recovery path. |
 | `[JumpBack]` / `[Anchor]` | `[JumpBack]` runs a callable branch such as a reconnect or reward flow and then returns. `[Anchor]` resolves a runtime `anchor` binding, for example to dispatch a formation. The prefix is not part of the node definition name. |

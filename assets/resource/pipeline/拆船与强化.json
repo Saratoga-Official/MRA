@@ -849,13 +849,19 @@
         ]
     },
     "读强化格子": {
-        "recognition": "OCR"
+        "recognition": {
+            "type": "OCR"
+        }
     },
     "读素材数值": {
-        "recognition": "OCR"
+        "recognition": {
+            "type": "OCR"
+        }
     },
     "读强化结果": {
-        "recognition": "OCR"
+        "recognition": {
+            "type": "OCR"
+        }
     },
     "返回选船界面2": {
         "recognition": {

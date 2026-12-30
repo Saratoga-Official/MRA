@@ -50,7 +50,7 @@
 
 | 字段 | 维护时最容易混淆的地方 |
 | --- | --- |
-| `recognition` / `action` | 仓库同时使用字符串式字段与 `{ "type": ..., "param": ... }`。改已有节点时看实际结构，常见识别为 `TemplateMatch`、`OCR`、`Custom`；动作有 `Click`、`Swipe`、`Custom` 等。 |
+| `recognition` / `action` | 全部节点统一使用显式写法：`{ "type": ..., "param": { ... } }`；识别参数（`roi`/`template`/`expected`/`lower`/`upper` 等）写在 `recognition.param` 内，动作参数（`target`/`target_offset`/`begin`/`end`/`custom_action` 等）写在 `action.param` 内，无参数时省略 `param`；`next`/`enabled`/`inverse`/`focus` 等节点属性留在顶层。常见识别为 `TemplateMatch`、`OCR`、`ColorMatch`、`Custom`；动作有 `Click`、`Swipe`、`Custom` 等。任务的 `pipeline_override` 片段仍可按字段名平铺覆盖（框架会映射到对应 `param`）。 |
 | `roi` / `template` / `expected` | ROI 常用 `[x, y, 宽, 高]`。模板路径相对于 `resource/image`；OCR 的 `expected` 可用正则。应根据真实截图检查区域、匹配项和阈值。 |
 | `next` / `on_error` | 候选有优先级，首个识别成功者被执行；重排列表可能改变行为。默认失败转到 `任务出错`；局部节点可以接上专门恢复路径。 |
 | `[JumpBack]` / `[Anchor]` | 前者用于重连、领奖等可回跳分支；后者按运行中的 `anchor` 绑定选择实际目标，例如通用阵型分派。不能将带这些前缀的完整文本当作节点定义名。 |
