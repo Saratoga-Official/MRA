@@ -32,7 +32,7 @@ install/
 │  └─ model/ocr/
 ├─ agent/
 │  ├─ main.py  my_reco.py  my_action.py
-│  ├─ helpers.py  enhance_state.py  logger.py
+│  ├─ recruit.py  helpers.py  enhance_state.py  logger.py
 │  └─ requirements.txt
 ├─ python/                        # Copied from python-embed/
 ├─ runtimes/<platform_tag>/native/

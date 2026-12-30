@@ -11,6 +11,7 @@ Most of MRA's logic is declared in the Pipeline. The Python Agent handles state 
 | [main.py](../../../agent/main.py) | Initializes the Toolkit, reads the socket argument, and starts and stops `AgentServer`. |
 | [my_reco.py](../../../agent/my_reco.py) | Registers six `CustomRecognition` implementations that interpret the screen. |
 | [my_action.py](../../../agent/my_action.py) | Registers six `CustomAction` implementations that make decisions or update state. |
+| [recruit.py](../../../agent/recruit.py) | Unified Decisive Battle recruitment scanner: `recruit_scan` (CustomRecognition) evaluates candidate tables and returns the next click box; `recruit_route` (CustomAction) loops or releases control; covers opening, opening SL, random, standard, and regular recruitment. |
 | [helpers.py](../../../agent/helpers.py) | Shared helpers: `取识别detail`, `解析参数` (parses `custom_*_param`), and `识别文字` (runs a recognition node with an ROI override). |
 | [enhance_state.py](../../../agent/enhance_state.py) | Stores depleted attributes, the selected ship, counters, and cached recognition results in the Agent process. |
 | [logger.py](../../../agent/logger.py) | Uses Loguru to write `debug/custom/*.log` and falls back to standard `logging` if Loguru is unavailable. |
@@ -33,7 +34,8 @@ Desktop client (MaaPiCli / MFAAvalonia / MXU)
 
 - The host supplies the socket ID as the final argument. Without it, `main.py` prints usage and exits.
 - `Toolkit.init_option("./")` initializes the Toolkit with a path relative to the process working directory. It does not change the working directory itself.
-- Registration takes place **at import time** through `@AgentServer.custom_recognition(...)` and `@AgentServer.custom_action(...)`. `main.py` explicitly imports `my_reco` and `my_action` so that the names are available when the framework calls them.
+- Registration takes place **at import time** through `@AgentServer.custom_recognition(...)` and `@AgentServer.custom_action(...)`. `main.py` explicitly imports `my_reco`, `recruit`, and `my_action` so that the names are available when the framework calls them.
+- Recruitment rules live in `recruit.py`: candidate tables, slot ROIs (`卡槽`), and fixed click boxes are all in that file. Change recruitment behavior there; Pipelines keep only entry gates and leaf recognition nodes. Leaf nodes (`招募卡识别`, `招募加号识别`, etc.) must not have actions or `next` lists because they are only invoked through `run_recognition`. Options still work by overriding `expected` on `检查开局舰船1/2` and `决战寻找特定舰船`.
 
 ## 3. Custom recognition (`my_reco.py`)
 

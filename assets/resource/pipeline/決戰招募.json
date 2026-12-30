@@ -4,841 +4,7 @@
         "expected": "战备舰队获取",
         "next": [
             "[JumpBack]重新连接",
-            "决战招募识别1",
-            "决战招募识别2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "决战招募识别1": {
-        "recognition": "OCR",
-        "roi": [
-            250,
-            165,
-            143,
-            355
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复1",
-            "招募可用1",
-            "决战招募识别2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "检查重复1": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            244,
-            172,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别1",
-        "next": [
-            "[JumpBack]重新连接",
-            "招募可用1",
-            "决战招募识别2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "招募可用1": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "战备舰队获取确定": {
-        "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png",
-        "action": "Click"
-    },
-    "决战招募识别2": {
-        "recognition": "OCR",
-        "roi": [
-            410,
-            166,
-            142,
-            353
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复2",
-            "招募可用2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "检查重复2": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            405,
-            172,
-            46,
-            33
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别2",
-        "next": [
-            "[JumpBack]重新连接",
-            "招募可用2",
-            "决战招募识别3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "招募可用2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "决战招募识别3": {
-        "recognition": "OCR",
-        "roi": [
-            571,
-            166,
-            141,
-            352
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复3",
-            "招募可用3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "检查重复3": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            567,
-            174,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别3",
-        "next": [
-            "[JumpBack]重新连接",
-            "招募可用3",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "招募可用3": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "决战招募识别4": {
-        "recognition": "OCR",
-        "roi": [
-            732,
-            167,
-            141,
-            352
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复4",
-            "招募可用4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "检查重复4": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            726,
-            173,
-            45,
-            32
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别4",
-        "next": [
-            "[JumpBack]重新连接",
-            "招募可用4",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "招募可用4": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "战备舰队获取确定",
-            "决战招募刷新",
-            "关闭招募"
-        ]
-    },
-    "决战招募刷新": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            194
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别"
-        ]
-    },
-    "关闭招募": {
-        "recognition": "OCR",
-        "expected": "关闭",
-        "action": "Click"
-    },
-    "决战凹开局刷新": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            194
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找特定舰船",
-            "放弃重开2"
-        ]
-    },
-    "决战寻找特定舰船": {
-        "recognition": "OCR",
-        "expected": [
-            "U-1206"
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+11",
-            "决战寻找+12",
-            "决战寻找+13",
-            "决战寻找+14",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战寻找+11": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "roi": [
-            250,
-            165,
-            143,
-            355
-        ],
-        "action": "Click",
-        "target": [
-            260,
-            489,
-            117,
-            25
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+12",
-            "决战寻找+13",
-            "决战寻找+14",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战寻找+12": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "roi": [
-            410,
-            166,
-            142,
-            353
-        ],
-        "action": "Click",
-        "target": [
-            424,
-            490,
-            113,
-            23
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+13",
-            "决战寻找+14",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战寻找+13": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "roi": [
-            571,
-            166,
-            141,
-            352
-        ],
-        "action": "Click",
-        "target": [
-            584,
-            490,
-            115,
-            24
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+14",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战寻找+14": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "roi": [
-            732,
-            167,
-            141,
-            352
-        ],
-        "action": "Click",
-        "target": [
-            742,
-            489,
-            119,
-            26
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战寻找+15": {
-        "recognition": "OCR",
-        "expected": [
-            "关键一击"
-        ],
-        "roi": [
-            907,
-            490,
-            109,
-            24
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战凹开局确定"
-        ]
-    },
-    "决战随机招募": {
-        "recognition": "OCR",
-        "expected": "战备舰队获取",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别12",
-            "决战招募识别22",
-            "决战招募识别32",
-            "决战招募识别42",
-            "决战招募刷新2",
-            "决战寻找+15",
-            "放弃重开3"
-        ]
-    },
-    "决战招募识别12": {
-        "recognition": "OCR",
-        "roi": [
-            250,
-            165,
-            143,
-            355
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复12",
-            "决战招募识别22",
-            "决战招募识别32",
-            "决战招募识别42",
-            "决战招募刷新2",
-            "放弃重开3"
-        ]
-    },
-    "检查重复12": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            244,
-            172,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别12",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别2-12",
-            "决战招募识别3-12",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别22": {
-        "recognition": "OCR",
-        "roi": [
-            410,
-            166,
-            142,
-            353
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复22",
-            "决战招募识别32",
-            "决战招募识别42",
-            "决战招募刷新2",
-            "放弃重开3"
-        ]
-    },
-    "检查重复22": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            405,
-            172,
-            46,
-            33
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别22",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别1-12",
-            "决战招募识别3-12",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别1-12": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            244,
-            172,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            260,
-            489,
-            117,
-            25
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别2-12",
-            "决战招募识别3-12",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别2-12": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            405,
-            172,
-            46,
-            33
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            424,
-            490,
-            113,
-            23
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别3-12",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别32": {
-        "recognition": "OCR",
-        "roi": [
-            571,
-            166,
-            141,
-            352
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复32",
-            "决战招募识别42",
-            "决战招募刷新2",
-            "放弃重开3"
-        ]
-    },
-    "检查重复32": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            567,
-            174,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别32",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别1-12",
-            "决战招募识别2-12",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别3-12": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            567,
-            174,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            584,
-            490,
-            115,
-            24
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别4-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别42": {
-        "recognition": "OCR",
-        "roi": [
-            732,
-            167,
-            141,
-            352
-        ],
-        "expected": [
-            "潜艇",
-            "导潜"
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "检查重复42",
-            "决战招募刷新2",
-            "放弃重开3"
-        ]
-    },
-    "检查重复42": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            726,
-            173,
-            45,
-            32
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "inverse": true,
-        "action": "Click",
-        "target": "决战招募识别42",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募识别1-12",
-            "决战招募识别2-12",
-            "决战招募识别3-12",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募识别4-12": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            726,
-            173,
-            45,
-            32
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            742,
-            489,
-            119,
-            26
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战寻找+15",
-            "决战凹开局确定"
-        ]
-    },
-    "决战招募刷新2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            194
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战随机招募"
+            "标准招募扫描"
         ]
     },
     "决战招募": {
@@ -846,259 +12,53 @@
         "expected": "战备舰队获取",
         "next": [
             "[JumpBack]重新连接",
-            "决战招募1",
-            "决战招募2",
-            "决战招募3",
-            "决战招募4",
-            "决战招募刷新3",
-            "决战招募5",
-            "关闭招募"
+            "普通招募扫描"
         ]
     },
-    "决战招募1": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            244,
-            172,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            260,
-            489,
-            117,
-            25
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募可用1",
-            "决战招募2",
-            "决战招募3",
-            "决战招募4",
-            "决战招募刷新3",
-            "决战招募5",
-            "关闭招募",
-            "决战招募确定"
-        ]
+    "关闭招募": {
+        "recognition": "OCR",
+        "expected": "关闭",
+        "action": "Click"
     },
-    "决战招募可用1": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募2",
-            "决战招募3",
-            "决战招募4",
-            "决战招募5",
-            "决战招募确定"
-        ]
+    "招募界面识别": {
+        "recognition": "OCR",
+        "expected": "战备舰队获取"
     },
-    "决战招募2": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            405,
-            172,
-            46,
-            33
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            424,
-            490,
-            113,
-            23
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募可用2",
-            "决战招募3",
-            "决战招募4",
-            "决战招募刷新3",
-            "决战招募5",
-            "关闭招募",
-            "决战招募确定"
-        ]
-    },
-    "决战招募可用2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募3",
-            "决战招募4",
-            "决战招募5",
-            "决战招募确定"
-        ]
-    },
-    "决战招募3": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            567,
-            174,
-            48,
-            35
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            584,
-            490,
-            115,
-            24
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募可用3",
-            "决战招募4",
-            "决战招募刷新3",
-            "决战招募5",
-            "关闭招募",
-            "决战招募确定"
-        ]
-    },
-    "决战招募可用3": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募4",
-            "决战招募5",
-            "决战招募确定"
-        ]
-    },
-    "决战招募4": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            726,
-            173,
-            45,
-            32
-        ],
-        "template": [
-            "决战/+1.png",
-            "决战/+2.png",
-            "决战/+3.png"
-        ],
-        "action": "Click",
-        "target": [
-            742,
-            489,
-            119,
-            26
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募可用4",
-            "决战招募刷新3",
-            "决战招募5",
-            "关闭招募",
-            "决战招募确定"
-        ]
-    },
-    "决战招募可用4": {
-        "recognition": "ColorMatch",
-        "roi": [
-            248,
-            510,
-            629,
-            11
-        ],
-        "upper": [
-            255,
-            255,
-            255
-        ],
-        "lower": [
-            208,
-            229,
-            251
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募5",
-            "决战招募确定"
-        ]
-    },
-    "决战招募5": {
+    "招募卡识别": {
         "recognition": "OCR",
         "expected": [
-            "关键一击"
-        ],
-        "roi": [
-            907,
-            490,
-            109,
-            24
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募确定",
-            "决战招募刷新3",
-            "关闭招募"
+            "潜艇",
+            "导潜"
         ]
     },
-    "决战招募刷新3": {
+    "招募加号识别": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "决战/+1.png",
+            "决战/+2.png",
+            "决战/+3.png"
+        ]
+    },
+    "招募可用识别": {
+        "recognition": "ColorMatch",
+        "roi": [
+            248,
+            510,
+            629,
+            11
+        ],
+        "upper": [
+            255,
+            255,
+            255
+        ],
+        "lower": [
+            208,
+            229,
+            251
+        ]
+    },
+    "招募刷新识别": {
         "recognition": "ColorMatch",
         "roi": [
             399,
@@ -1115,16 +75,142 @@
             30,
             114,
             194
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战招募"
         ]
     },
-    "决战招募确定": {
+    "招募刷新识别开局": {
+        "recognition": "ColorMatch",
+        "roi": [
+            399,
+            646,
+            187,
+            42
+        ],
+        "lower": [
+            30,
+            114,
+            193
+        ],
+        "upper": [
+            30,
+            114,
+            194
+        ]
+    },
+    "招募确定识别": {
         "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png",
-        "action": "Click"
-    }
+        "template": "决战/战备舰队获取确定.png"
+    },
+    "招募撤退识别": {
+        "recognition": "TemplateMatch",
+        "template": "决战/放弃撤退.png"
+    },
+    "招募确认退出识别": {
+        "recognition": "TemplateMatch",
+        "template": "决战/确认退出.png"
+    },
+    "招募关键一击识别": {
+        "recognition": "OCR",
+        "expected": [
+            "关键一击"
+        ],
+        "roi": [
+            907,
+            490,
+            109,
+            24
+        ]
+    },
+    "决战寻找特定舰船": {
+        "recognition": "OCR",
+        "expected": [
+            "U-1206"
+        ]
+    },
+    "开局招募扫描": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "recruit_scan",
+                "custom_recognition_param": {
+                    "flow": "开局"
+                }
+            }
+        },
+        "action": "Click",
+        "next": [
+            "决战_招募路由"
+        ]
+    },
+    "凹开局扫描": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "recruit_scan",
+                "custom_recognition_param": {
+                    "flow": "凹开局"
+                }
+            }
+        },
+        "action": "Click",
+        "next": [
+            "决战_招募路由"
+        ]
+    },
+    "随机招募扫描": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "recruit_scan",
+                "custom_recognition_param": {
+                    "flow": "随机招募"
+                }
+            }
+        },
+        "action": "Click",
+        "next": [
+            "决战_招募路由"
+        ]
+    },
+    "标准招募扫描": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "recruit_scan",
+                "custom_recognition_param": {
+                    "flow": "标准招募"
+                }
+            }
+        },
+        "action": "Click",
+        "next": [
+            "决战_招募路由"
+        ]
+    },
+    "普通招募扫描": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "recruit_scan",
+                "custom_recognition_param": {
+                    "flow": "普通招募"
+                }
+            }
+        },
+        "action": "Click",
+        "next": [
+            "决战_招募路由"
+        ]
+    },
+    "决战_招募路由": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "recruit_route"
+            }
+        },
+        "next": [
+            "招募_结束"
+        ]
+    },
+    "招募_结束": {}
 }

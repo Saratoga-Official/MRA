@@ -4,6 +4,7 @@ MRA 的绝大部分逻辑由声明式 Pipeline 描述，但有两类事情 Pipel
 
 - 入口：[agent/main.py](../../../agent/main.py)
 - 注册表：[agent/my_reco.py](../../../agent/my_reco.py)、[agent/my_action.py](../../../agent/my_action.py)
+- 决战招募：[agent/recruit.py](../../../agent/recruit.py)
 - 公共 helper：[agent/helpers.py](../../../agent/helpers.py)
 - 状态：[agent/enhance_state.py](../../../agent/enhance_state.py)
 - 日志：[agent/logger.py](../../../agent/logger.py)
@@ -17,6 +18,7 @@ MRA 的绝大部分逻辑由声明式 Pipeline 描述，但有两类事情 Pipel
 | `main.py` | Agent 进程入口：初始化 Toolkit、校验 socket 参数、启动/关闭 AgentServer |
 | `my_reco.py` | 6 个自定义识别（CustomRecognition），负责"看懂画面" |
 | `my_action.py` | 6 个自定义动作（CustomAction），负责"根据画面做决定" |
+| `recruit.py` | 决战招募统一扫描：`recruit_scan`（CustomRecognition）按候选表返回下一步点击框，`recruit_route`（CustomAction）负责回环或放行；覆盖开局、凹开局、随机招募、标准招募、普通招募五种流程 |
 | `helpers.py` | 公共 helper：`取识别detail`、`解析参数`（解析 custom_*_param）、`识别文字`（按 ROI 覆写调用识别节点） |
 | `enhance_state.py` | 进程内全局记忆：已耗尽属性、当前船名、累加器、识别缓存 |
 | `logger.py` | 日志封装：优先 loguru，写出 `debug/custom/*.log`；缺失时回退标准库 logging |
@@ -47,7 +49,8 @@ AgentServer.shut_down()
 
 - `sys.argv[-1]` 就是 socket id，由 MaaFramework 在拉起子进程时注入；缺少参数时 `main.py` 会直接报错退出。
 - `Toolkit.init_option("./")` 把工作目录固定在 agent 包目录，保证相对路径（日志、模型）解析正确。
-- 注册发生在 **import 时**：`my_reco.py` / `my_action.py` 顶层的 `@AgentServer.custom_recognition(...)` / `@AgentServer.custom_action(...)` 装饰器完成注册，因此 `main.py` 顶部显式 `import my_action` / `import my_reco`，否则资源里的自定义节点会因找不到实现而失败。
+- 注册发生在 **import 时**：`my_reco.py` / `my_action.py` / `recruit.py` 顶层的 `@AgentServer.custom_recognition(...)` / `@AgentServer.custom_action(...)` 装饰器完成注册，因此 `main.py` 顶部显式 `import my_action` / `import recruit` / `import my_reco`，否则资源里的自定义节点会因找不到实现而失败。
+- 决战招募规则集中在 `recruit.py`：五种流程的候选表、四槽 ROI（`卡槽`）、固定点击框都在该文件；新增/调整招募逻辑只改这里，Pipeline 只保留入口门与叶识别节点。叶节点（`招募卡识别`、`招募加号识别` 等）不要加动作/后继，它们只被 `run_recognition` 调用；选项仍通过覆盖 `检查开局舰船1/2`、`决战寻找特定舰船` 的 `expected` 生效。
 
 ---
 

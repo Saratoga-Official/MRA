@@ -510,8 +510,7 @@
         "expected": "战备舰队获取",
         "next": [
             "[JumpBack]重新连接",
-            "检查开局舰船1",
-            "战备舰队获取刷新"
+            "开局招募扫描"
         ]
     },
     "决战检查编队": {
@@ -583,8 +582,7 @@
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
-            "检查开局舰船1",
-            "战备舰队获取刷新"
+            "开局招募扫描"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "确认前进点"
@@ -604,17 +602,7 @@
         "replace": [
             "鲍鱼",
             "鲃鱼"
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "检查开局舰船2",
-            "战备舰队获取刷新",
-            "放弃重开"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "检查到开局舰船1"
-        }
+        ]
     },
     "检查开局舰船2": {
         "recognition": "OCR",
@@ -624,68 +612,6 @@
         "replace": [
             "鲍鱼",
             "鲃鱼"
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "初始确定"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "检查到开局舰船2"
-        }
-    },
-    "战备舰队获取刷新": {
-        "recognition": "ColorMatch",
-        "roi": [
-            399,
-            646,
-            187,
-            42
-        ],
-        "lower": [
-            30,
-            114,
-            193
-        ],
-        "upper": [
-            30,
-            114,
-            194
-        ],
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "检查开局舰船1",
-            "放弃重开"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "刷新初始"
-        }
-    },
-    "放弃重开": {
-        "action": "Click",
-        "target": [
-            907,
-            490,
-            109,
-            24
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "放弃确定",
-            "放弃重开"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "开始SL开局"
-        }
-    },
-    "放弃确定": {
-        "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "放弃撤退"
         ]
     },
     "放弃撤退": {
@@ -705,18 +631,6 @@
             "[JumpBack]重新连接",
             "进入沉默战士决战E6-1"
         ]
-    },
-    "初始确定": {
-        "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战决策1"
-        ],
-        "focus": {
-            "Node.Recognition.Succeeded": "确定选择初始舰船"
-        }
     },
     "哈巴库克技能": {
         "recognition": "TemplateMatch",
@@ -2068,63 +1982,7 @@
         "expected": "战备舰队获取",
         "next": [
             "[JumpBack]重新连接",
-            "决战寻找特定舰船",
-            "决战凹开局刷新",
-            "放弃重开2"
-        ]
-    },
-    "放弃重开2": {
-        "recognition": "OCR",
-        "expected": "关闭",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "放弃撤退2"
-        ]
-    },
-    "放弃撤退2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/放弃撤退.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "确认退出2"
-        ]
-    },
-    "确认退出2": {
-        "recognition": "TemplateMatch",
-        "template": "决战/确认退出.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战沉默战士E6-2"
-        ]
-    },
-    "放弃重开3": {
-        "recognition": "OCR",
-        "expected": "关闭",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "放弃撤退3"
-        ]
-    },
-    "放弃撤退3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/放弃撤退.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "确认退出3"
-        ]
-    },
-    "确认退出3": {
-        "recognition": "TemplateMatch",
-        "template": "决战/确认退出.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战沉默战士E6-22"
+            "凹开局扫描"
         ]
     },
     "决战E6-2凹开局2": {
@@ -2132,16 +1990,7 @@
         "expected": "战备舰队获取",
         "next": [
             "[JumpBack]重新连接",
-            "决战随机招募"
-        ]
-    },
-    "决战凹开局确定": {
-        "recognition": "TemplateMatch",
-        "template": "决战/战备舰队获取确定.png",
-        "action": "Click",
-        "next": [
-            "[JumpBack]重新连接",
-            "决战决策3"
+            "随机招募扫描"
         ]
     },
     "决战决策3": {
