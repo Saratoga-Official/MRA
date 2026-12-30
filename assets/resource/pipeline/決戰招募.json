@@ -201,6 +201,51 @@
             "决战_招募路由"
         ]
     },
+    "开局提示_船1": {
+        "focus": {
+            "Node.Recognition.Succeeded": "检查到开局舰船1"
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "开局招募扫描"
+        ]
+    },
+    "开局提示_船2": {
+        "focus": {
+            "Node.Recognition.Succeeded": "检查到开局舰船2"
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "开局招募扫描"
+        ]
+    },
+    "开局提示_刷新": {
+        "focus": {
+            "Node.Recognition.Succeeded": "刷新初始"
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "开局招募扫描"
+        ]
+    },
+    "开局提示_SL": {
+        "focus": {
+            "Node.Recognition.Succeeded": "开始SL开局"
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "开局招募扫描"
+        ]
+    },
+    "开局提示_初始确定": {
+        "focus": {
+            "Node.Recognition.Succeeded": "确定选择初始舰船"
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策1"
+        ]
+    },
     "决战_招募路由": {
         "action": {
             "type": "Custom",

@@ -268,21 +268,25 @@ def _建开局():
     nodes["检查开局舰船1"] = {
         "recog": ("船1",),
         "action": ("点识别", ("船1",)),
+        "focus_node": "开局提示_船1",
         "next": ["重新连接", "检查开局舰船2", "战备舰队获取刷新", "放弃重开"],
     }
     nodes["检查开局舰船2"] = {
         "recog": ("船2",),
         "action": ("点识别", ("船2",)),
+        "focus_node": "开局提示_船2",
         "next": ["重新连接", "初始确定"],
     }
     nodes["战备舰队获取刷新"] = {
         "recog": ("刷新",),
         "action": ("点识别", ("刷新",)),
+        "focus_node": "开局提示_刷新",
         "next": ["重新连接", "检查开局舰船1", "放弃重开"],
     }
     nodes["放弃重开"] = {
         "recog": ("DIRECT",),
         "action": ("点固定", 放弃固定框),
+        "focus_node": "开局提示_SL",
         "next": ["重新连接", "放弃确定", "放弃重开"],
     }
     nodes["放弃确定"] = {"recog": ("确定",), "action": ("点识别", ("确定",)), "next": ["重新连接", "放弃撤退"]}
@@ -292,7 +296,12 @@ def _建开局():
         "action": ("点识别", ("确认退出",)),
         "next": ["重新连接", "进入沉默战士决战E6-1"],
     }
-    nodes["初始确定"] = {"recog": ("确定",), "action": ("点识别", ("确定",)), "next": ["重新连接", "决战决策1"]}
+    nodes["初始确定"] = {
+        "recog": ("确定",),
+        "action": ("点识别", ("确定",)),
+        "focus_node": "开局提示_初始确定",
+        "next": ["重新连接", "决战决策1"],
+    }
     return _流程规范("战备舰队获取", "开局招募扫描", nodes)
 
 
@@ -347,12 +356,18 @@ def _算点击框(spec, node_name, screen: 屏幕):
 def _算路由(spec, node_name):
     """根据点击节点的 next 静态判断：继续本流程 / 结束回跳 / 放行外部节点。"""
     nodes = spec["nodes"]
-    nexts = [x for x in nodes[node_name].get("next", []) if x != "重新连接"]
+    node = nodes[node_name]
+    nexts = [x for x in node.get("next", []) if x != "重新连接"]
     if not nexts:
-        return ["招募_结束"], False
-    if all(x not in nodes for x in nexts):
-        return ["[JumpBack]重新连接"] + nexts, False
-    return ["[JumpBack]重新连接", spec["scan_node"]], True
+        targets, keep = ["招募_结束"], False
+    elif all(x not in nodes for x in nexts):
+        targets, keep = ["[JumpBack]重新连接"] + nexts, False
+    else:
+        targets, keep = ["[JumpBack]重新连接", spec["scan_node"]], True
+    focus_node = node.get("focus_node")
+    if focus_node:
+        return ["[JumpBack]重新连接", focus_node], keep
+    return targets, keep
 
 
 @AgentServer.custom_recognition("recruit_scan")
